@@ -24,6 +24,12 @@ class InputBatchFilesInput(BaseModel):
     s3_url: Optional[str] = FieldInfo(alias="s3URL", default=None)
     """Presigned S3 URL for the file"""
 
+    tag: Optional[str] = None
+    """
+    Caller-supplied label for this document (max 1000 characters), echoed back from
+    the request.
+    """
+
 
 class InputBatchFiles(BaseModel):
     inputs: Optional[List[InputBatchFilesInput]] = None

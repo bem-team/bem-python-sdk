@@ -67,6 +67,13 @@ class InputBatchFilesInput(TypedDict, total=False):
 
     item_reference_id: Annotated[str, PropertyInfo(alias="itemReferenceID")]
 
+    tag: str
+    """Caller-supplied label for this document (e.g.
+
+    "invoice", "purchase_order"), shown to the model to help it tell inputs apart.
+    Currently used by Join functions.
+    """
+
 
 class InputBatchFiles(TypedDict, total=False):
     """Multiple files to process in one call.

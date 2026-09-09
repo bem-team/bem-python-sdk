@@ -29,6 +29,12 @@ class Item(BaseModel):
     s3_url: Optional[str] = FieldInfo(alias="s3URL", default=None)
     """The presigned S3 URL of the file that was joined."""
 
+    tag: Optional[str] = None
+    """
+    Caller-supplied label for this document (max 1000 characters), echoed back from
+    the request.
+    """
+
 
 class Metadata(BaseModel):
     duration_function_to_event_seconds: Optional[float] = FieldInfo(

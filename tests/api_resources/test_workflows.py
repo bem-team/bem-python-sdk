@@ -342,6 +342,7 @@ class TestWorkflows:
                             "input_content": "inputContent",
                             "input_type": "csv",
                             "item_reference_id": "itemReferenceID",
+                            "tag": "tag",
                         }
                     ]
                 },
@@ -767,6 +768,7 @@ class TestAsyncWorkflows:
                             "input_content": "inputContent",
                             "input_type": "csv",
                             "item_reference_id": "itemReferenceID",
+                            "tag": "tag",
                         }
                     ]
                 },
