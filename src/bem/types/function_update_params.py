@@ -28,6 +28,7 @@ __all__ = [
     "UpsertEnrichFunction",
     "UpsertParseFunction",
     "UpsertRenderFunction",
+    "UpsertEvaluationFunction",
 ]
 
 
@@ -338,6 +339,25 @@ class UpsertRenderFunction(TypedDict, total=False):
     """Array of tags to categorize and organize functions."""
 
 
+class UpsertEvaluationFunction(TypedDict, total=False):
+    type: Required[Literal["evaluation"]]
+
+    display_name: Annotated[str, PropertyInfo(alias="displayName")]
+    """Display name of function.
+
+    Human-readable name to help you identify the function.
+    """
+
+    evaluation_version: Annotated[str, PropertyInfo(alias="evaluationVersion")]
+    """Evaluation version to run (e.g. `0.1.0-gemini`)."""
+
+    function_name: Annotated[str, PropertyInfo(alias="functionName")]
+    """Name of function. Must be UNIQUE on a per-environment basis."""
+
+    tags: SequenceNotStr[str]
+    """Array of tags to categorize and organize functions."""
+
+
 FunctionUpdateParams: TypeAlias = Union[
     UpsertExtractFunction,
     UpsertClassifyFunction,
@@ -348,4 +368,5 @@ FunctionUpdateParams: TypeAlias = Union[
     UpsertEnrichFunction,
     UpsertParseFunction,
     UpsertRenderFunction,
+    UpsertEvaluationFunction,
 ]

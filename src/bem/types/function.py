@@ -32,6 +32,7 @@ __all__ = [
     "EnrichFunction",
     "ParseFunction",
     "RenderFunction",
+    "EvaluationFunction",
 ]
 
 
@@ -573,6 +574,44 @@ class RenderFunction(BaseModel):
     """List of workflows that use this function."""
 
 
+class EvaluationFunction(BaseModel):
+    """
+    A function that grades another function's output against schema-defined
+    ground truth signals (confidence, hallucination detection, relevance).
+    Evaluation functions are never a workflow entry point — they are invoked
+    by referencing a transformation to grade, not by processing a file input.
+    """
+
+    evaluation_version: str = FieldInfo(alias="evaluationVersion")
+    """Evaluation version to run (e.g. `0.1.0-gemini`)."""
+
+    function_id: str = FieldInfo(alias="functionID")
+    """Unique identifier of function."""
+
+    function_name: str = FieldInfo(alias="functionName")
+    """Name of function. Must be UNIQUE on a per-environment basis."""
+
+    type: Literal["evaluation"]
+
+    version_num: int = FieldInfo(alias="versionNum")
+    """Version number of function."""
+
+    audit: Optional[FunctionAudit] = None
+    """Audit trail information for the function."""
+
+    display_name: Optional[str] = FieldInfo(alias="displayName", default=None)
+    """Display name of function.
+
+    Human-readable name to help you identify the function.
+    """
+
+    tags: Optional[List[str]] = None
+    """Array of tags to categorize and organize functions."""
+
+    used_in_workflows: Optional[List[WorkflowUsageInfo]] = FieldInfo(alias="usedInWorkflows", default=None)
+    """List of workflows that use this function."""
+
+
 Function: TypeAlias = Annotated[
     Union[
         TransformFunction,
@@ -586,6 +625,7 @@ Function: TypeAlias = Annotated[
         EnrichFunction,
         ParseFunction,
         RenderFunction,
+        EvaluationFunction,
     ],
     PropertyInfo(discriminator="type"),
 ]

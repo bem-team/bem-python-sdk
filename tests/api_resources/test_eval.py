@@ -30,6 +30,11 @@ class TestEval:
     def test_method_trigger_evaluation_with_all_params(self, client: Bem) -> None:
         eval = client.eval.trigger_evaluation(
             transformation_ids=["tr_01HXAB...", "tr_01HXCD..."],
+            evaluation_function_version={
+                "id": "id",
+                "name": "name",
+                "version_num": 0,
+            },
             evaluation_version="0.1.0-gemini",
         )
         assert_matches_type(EvalTriggerEvaluationResponse, eval, path=["response"])
@@ -79,6 +84,11 @@ class TestAsyncEval:
     async def test_method_trigger_evaluation_with_all_params(self, async_client: AsyncBem) -> None:
         eval = await async_client.eval.trigger_evaluation(
             transformation_ids=["tr_01HXAB...", "tr_01HXCD..."],
+            evaluation_function_version={
+                "id": "id",
+                "name": "name",
+                "version_num": 0,
+            },
             evaluation_version="0.1.0-gemini",
         )
         assert_matches_type(EvalTriggerEvaluationResponse, eval, path=["response"])

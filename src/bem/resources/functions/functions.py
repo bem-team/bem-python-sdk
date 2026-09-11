@@ -802,7 +802,70 @@ class FunctionsResource(SyncAPIResource):
         """
         ...
 
-    @required_args(["function_name", "type"], ["function_name", "render_config", "type"])
+    @overload
+    def create(
+        self,
+        *,
+        evaluation_version: str,
+        function_name: str,
+        type: Literal["evaluation"],
+        display_name: str | Omit = omit,
+        tags: SequenceNotStr[str] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> FunctionResponse:
+        """
+        **Create a function.**
+
+        The function `type` determines which configuration fields are required — see the
+        `CreateFunctionV3` discriminated union and
+        [Function types overview](/guide/function-types/overview) for the per-type
+        contract.
+
+        The response contains both `functionID` and `functionName`. Either is a stable
+        handle you can use elsewhere; most workflows reference functions by
+        `functionName` because it's human-readable.
+
+        ## Naming rules
+
+        - `functionName` must be unique per environment.
+        - Allowed characters: letters, digits, hyphens, and underscores.
+        - Names cannot be reused after deletion within the same environment for at least
+          the retention window of the previous record.
+
+        The new function is created at `versionNum: 1`. Subsequent
+        `PATCH /v3/functions/{functionName}` calls produce new versions — the version-1
+        configuration remains immutable and addressable.
+
+        Args:
+          evaluation_version: Evaluation version to run (e.g. `0.1.0-gemini`). Required at create time. Update
+              bodies may omit this to leave the current version in place.
+
+          function_name: Name of function. Must be UNIQUE on a per-environment basis.
+
+          display_name: Display name of function. Human-readable name to help you identify the function.
+
+          tags: Array of tags to categorize and organize functions.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        ...
+
+    @required_args(
+        ["function_name", "type"],
+        ["function_name", "render_config", "type"],
+        ["evaluation_version", "function_name", "type"],
+    )
     def create(
         self,
         *,
@@ -815,7 +878,8 @@ class FunctionsResource(SyncAPIResource):
         | Literal["payload_shaping"]
         | Literal["enrich"]
         | Literal["parse"]
-        | Literal["render"],
+        | Literal["render"]
+        | Literal["evaluation"],
         display_name: str | Omit = omit,
         enable_bounding_boxes: bool | Omit = omit,
         output_schema: object | Omit = omit,
@@ -841,6 +905,7 @@ class FunctionsResource(SyncAPIResource):
         extra_config: ParseExtraFunctionConfigParam | Omit = omit,
         parse_config: ParseConfigParam | Omit = omit,
         render_config: RenderConfigInputParam | Omit = omit,
+        evaluation_version: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -879,6 +944,7 @@ class FunctionsResource(SyncAPIResource):
                     "extra_config": extra_config,
                     "parse_config": parse_config,
                     "render_config": render_config,
+                    "evaluation_version": evaluation_version,
                 },
                 function_create_params.FunctionCreateParams,
             ),
@@ -1561,6 +1627,65 @@ class FunctionsResource(SyncAPIResource):
         """
         ...
 
+    @overload
+    def update(
+        self,
+        path_function_name: str,
+        *,
+        type: Literal["evaluation"],
+        display_name: str | Omit = omit,
+        evaluation_version: str | Omit = omit,
+        function_name: str | Omit = omit,
+        tags: SequenceNotStr[str] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> FunctionResponse:
+        """**Update a function.
+
+        Updates create a new version.**
+
+        The previous version remains addressable and immutable. Workflow nodes that
+        pinned the function with a `versionNum` continue to use the pinned version;
+        nodes that reference the function by name with no version automatically pick up
+        the new version on their next call.
+
+        ## What you can change
+
+        Any field allowed by the function's type. Most commonly: `outputSchema` (for
+        `extract`/`join`), `classifications` (for `classify`), `displayName`, and
+        `tags`.
+
+        ## Versioning behaviour
+
+        - Each successful update increments `currentVersionNum` by 1.
+        - `displayName`, `tags`, and `functionName` updates also create a new version,
+          so the version history is a complete record of every change.
+        - To revert, fetch the previous version and re-submit its configuration as a new
+          update — versions themselves are immutable.
+
+        Args:
+          display_name: Display name of function. Human-readable name to help you identify the function.
+
+          evaluation_version: Evaluation version to run (e.g. `0.1.0-gemini`).
+
+          function_name: Name of function. Must be UNIQUE on a per-environment basis.
+
+          tags: Array of tags to categorize and organize functions.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        ...
+
     @required_args(["type"])
     def update(
         self,
@@ -1574,7 +1699,8 @@ class FunctionsResource(SyncAPIResource):
         | Literal["payload_shaping"]
         | Literal["enrich"]
         | Literal["parse"]
-        | Literal["render"],
+        | Literal["render"]
+        | Literal["evaluation"],
         display_name: str | Omit = omit,
         enable_bounding_boxes: bool | Omit = omit,
         function_name: str | Omit = omit,
@@ -1601,6 +1727,7 @@ class FunctionsResource(SyncAPIResource):
         extra_config: ParseExtraFunctionConfigParam | Omit = omit,
         parse_config: ParseConfigParam | Omit = omit,
         render_config: RenderConfigInputParam | Omit = omit,
+        evaluation_version: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -1641,6 +1768,7 @@ class FunctionsResource(SyncAPIResource):
                     "extra_config": extra_config,
                     "parse_config": parse_config,
                     "render_config": render_config,
+                    "evaluation_version": evaluation_version,
                 },
                 function_update_params.FunctionUpdateParams,
             ),
@@ -2806,7 +2934,70 @@ class AsyncFunctionsResource(AsyncAPIResource):
         """
         ...
 
-    @required_args(["function_name", "type"], ["function_name", "render_config", "type"])
+    @overload
+    async def create(
+        self,
+        *,
+        evaluation_version: str,
+        function_name: str,
+        type: Literal["evaluation"],
+        display_name: str | Omit = omit,
+        tags: SequenceNotStr[str] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> FunctionResponse:
+        """
+        **Create a function.**
+
+        The function `type` determines which configuration fields are required — see the
+        `CreateFunctionV3` discriminated union and
+        [Function types overview](/guide/function-types/overview) for the per-type
+        contract.
+
+        The response contains both `functionID` and `functionName`. Either is a stable
+        handle you can use elsewhere; most workflows reference functions by
+        `functionName` because it's human-readable.
+
+        ## Naming rules
+
+        - `functionName` must be unique per environment.
+        - Allowed characters: letters, digits, hyphens, and underscores.
+        - Names cannot be reused after deletion within the same environment for at least
+          the retention window of the previous record.
+
+        The new function is created at `versionNum: 1`. Subsequent
+        `PATCH /v3/functions/{functionName}` calls produce new versions — the version-1
+        configuration remains immutable and addressable.
+
+        Args:
+          evaluation_version: Evaluation version to run (e.g. `0.1.0-gemini`). Required at create time. Update
+              bodies may omit this to leave the current version in place.
+
+          function_name: Name of function. Must be UNIQUE on a per-environment basis.
+
+          display_name: Display name of function. Human-readable name to help you identify the function.
+
+          tags: Array of tags to categorize and organize functions.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        ...
+
+    @required_args(
+        ["function_name", "type"],
+        ["function_name", "render_config", "type"],
+        ["evaluation_version", "function_name", "type"],
+    )
     async def create(
         self,
         *,
@@ -2819,7 +3010,8 @@ class AsyncFunctionsResource(AsyncAPIResource):
         | Literal["payload_shaping"]
         | Literal["enrich"]
         | Literal["parse"]
-        | Literal["render"],
+        | Literal["render"]
+        | Literal["evaluation"],
         display_name: str | Omit = omit,
         enable_bounding_boxes: bool | Omit = omit,
         output_schema: object | Omit = omit,
@@ -2845,6 +3037,7 @@ class AsyncFunctionsResource(AsyncAPIResource):
         extra_config: ParseExtraFunctionConfigParam | Omit = omit,
         parse_config: ParseConfigParam | Omit = omit,
         render_config: RenderConfigInputParam | Omit = omit,
+        evaluation_version: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -2883,6 +3076,7 @@ class AsyncFunctionsResource(AsyncAPIResource):
                     "extra_config": extra_config,
                     "parse_config": parse_config,
                     "render_config": render_config,
+                    "evaluation_version": evaluation_version,
                 },
                 function_create_params.FunctionCreateParams,
             ),
@@ -3565,6 +3759,65 @@ class AsyncFunctionsResource(AsyncAPIResource):
         """
         ...
 
+    @overload
+    async def update(
+        self,
+        path_function_name: str,
+        *,
+        type: Literal["evaluation"],
+        display_name: str | Omit = omit,
+        evaluation_version: str | Omit = omit,
+        function_name: str | Omit = omit,
+        tags: SequenceNotStr[str] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> FunctionResponse:
+        """**Update a function.
+
+        Updates create a new version.**
+
+        The previous version remains addressable and immutable. Workflow nodes that
+        pinned the function with a `versionNum` continue to use the pinned version;
+        nodes that reference the function by name with no version automatically pick up
+        the new version on their next call.
+
+        ## What you can change
+
+        Any field allowed by the function's type. Most commonly: `outputSchema` (for
+        `extract`/`join`), `classifications` (for `classify`), `displayName`, and
+        `tags`.
+
+        ## Versioning behaviour
+
+        - Each successful update increments `currentVersionNum` by 1.
+        - `displayName`, `tags`, and `functionName` updates also create a new version,
+          so the version history is a complete record of every change.
+        - To revert, fetch the previous version and re-submit its configuration as a new
+          update — versions themselves are immutable.
+
+        Args:
+          display_name: Display name of function. Human-readable name to help you identify the function.
+
+          evaluation_version: Evaluation version to run (e.g. `0.1.0-gemini`).
+
+          function_name: Name of function. Must be UNIQUE on a per-environment basis.
+
+          tags: Array of tags to categorize and organize functions.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        ...
+
     @required_args(["type"])
     async def update(
         self,
@@ -3578,7 +3831,8 @@ class AsyncFunctionsResource(AsyncAPIResource):
         | Literal["payload_shaping"]
         | Literal["enrich"]
         | Literal["parse"]
-        | Literal["render"],
+        | Literal["render"]
+        | Literal["evaluation"],
         display_name: str | Omit = omit,
         enable_bounding_boxes: bool | Omit = omit,
         function_name: str | Omit = omit,
@@ -3605,6 +3859,7 @@ class AsyncFunctionsResource(AsyncAPIResource):
         extra_config: ParseExtraFunctionConfigParam | Omit = omit,
         parse_config: ParseConfigParam | Omit = omit,
         render_config: RenderConfigInputParam | Omit = omit,
+        evaluation_version: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -3645,6 +3900,7 @@ class AsyncFunctionsResource(AsyncAPIResource):
                     "extra_config": extra_config,
                     "parse_config": parse_config,
                     "render_config": render_config,
+                    "evaluation_version": evaluation_version,
                 },
                 function_update_params.FunctionUpdateParams,
             ),

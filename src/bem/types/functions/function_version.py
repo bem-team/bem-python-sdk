@@ -33,6 +33,7 @@ __all__ = [
     "PayloadShapingFunctionVersion",
     "ParseFunctionVersion",
     "RenderFunctionVersion",
+    "EvaluationFunctionVersion",
 ]
 
 
@@ -592,6 +593,45 @@ class RenderFunctionVersion(BaseModel):
     """List of workflows that use this function."""
 
 
+class EvaluationFunctionVersion(BaseModel):
+    """
+    A version of an evaluation function that grades another function's output
+    against schema-defined ground truth signals.
+    """
+
+    evaluation_version: str = FieldInfo(alias="evaluationVersion")
+    """Evaluation version to run (e.g. `0.1.0-gemini`)."""
+
+    function_id: str = FieldInfo(alias="functionID")
+    """Unique identifier of function."""
+
+    function_name: str = FieldInfo(alias="functionName")
+    """Name of function. Must be UNIQUE on a per-environment basis."""
+
+    type: Literal["evaluation"]
+
+    version_num: int = FieldInfo(alias="versionNum")
+    """Version number of function."""
+
+    audit: Optional[FunctionAudit] = None
+    """Audit trail information for the function version."""
+
+    created_at: Optional[datetime] = FieldInfo(alias="createdAt", default=None)
+    """The date and time the function version was created."""
+
+    display_name: Optional[str] = FieldInfo(alias="displayName", default=None)
+    """Display name of function.
+
+    Human-readable name to help you identify the function.
+    """
+
+    tags: Optional[List[str]] = None
+    """Array of tags to categorize and organize functions."""
+
+    used_in_workflows: Optional[List[WorkflowUsageInfo]] = FieldInfo(alias="usedInWorkflows", default=None)
+    """List of workflows that use this function."""
+
+
 FunctionVersion: TypeAlias = Annotated[
     Union[
         TransformFunctionVersion,
@@ -605,6 +645,7 @@ FunctionVersion: TypeAlias = Annotated[
         PayloadShapingFunctionVersion,
         ParseFunctionVersion,
         RenderFunctionVersion,
+        EvaluationFunctionVersion,
     ],
     PropertyInfo(discriminator="type"),
 ]

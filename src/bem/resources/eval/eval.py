@@ -33,6 +33,7 @@ from ..._response import (
 )
 from ..._base_client import make_request_options
 from ...types.eval_trigger_evaluation_response import EvalTriggerEvaluationResponse
+from ...types.function_version_identifier_param import FunctionVersionIdentifierParam
 
 __all__ = ["EvalResource", "AsyncEvalResource"]
 
@@ -205,6 +206,7 @@ class EvalResource(SyncAPIResource):
         self,
         *,
         transformation_ids: SequenceNotStr[str],
+        evaluation_function_version: FunctionVersionIdentifierParam | Omit = omit,
         evaluation_version: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -228,8 +230,13 @@ class EvalResource(SyncAPIResource):
         Args:
           transformation_ids: Transformation IDs to evaluate. Up to 100 per request.
 
+          evaluation_function_version: Optional reference to a versioned Evaluation function whose configured
+              evaluation version should be used instead of `evaluationVersion`. Mutually
+              exclusive with `evaluationVersion`.
+
           evaluation_version: Optional evaluation version (e.g. `0.1.0-gemini`). When omitted the server's
-              default evaluation version is used.
+              default evaluation version is used. Mutually exclusive with
+              `evaluationFunctionVersion`.
 
           extra_headers: Send extra headers
 
@@ -244,6 +251,7 @@ class EvalResource(SyncAPIResource):
             body=maybe_transform(
                 {
                     "transformation_ids": transformation_ids,
+                    "evaluation_function_version": evaluation_function_version,
                     "evaluation_version": evaluation_version,
                 },
                 eval_trigger_evaluation_params.EvalTriggerEvaluationParams,
@@ -423,6 +431,7 @@ class AsyncEvalResource(AsyncAPIResource):
         self,
         *,
         transformation_ids: SequenceNotStr[str],
+        evaluation_function_version: FunctionVersionIdentifierParam | Omit = omit,
         evaluation_version: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -446,8 +455,13 @@ class AsyncEvalResource(AsyncAPIResource):
         Args:
           transformation_ids: Transformation IDs to evaluate. Up to 100 per request.
 
+          evaluation_function_version: Optional reference to a versioned Evaluation function whose configured
+              evaluation version should be used instead of `evaluationVersion`. Mutually
+              exclusive with `evaluationVersion`.
+
           evaluation_version: Optional evaluation version (e.g. `0.1.0-gemini`). When omitted the server's
-              default evaluation version is used.
+              default evaluation version is used. Mutually exclusive with
+              `evaluationFunctionVersion`.
 
           extra_headers: Send extra headers
 
@@ -462,6 +476,7 @@ class AsyncEvalResource(AsyncAPIResource):
             body=await async_maybe_transform(
                 {
                     "transformation_ids": transformation_ids,
+                    "evaluation_function_version": evaluation_function_version,
                     "evaluation_version": evaluation_version,
                 },
                 eval_trigger_evaluation_params.EvalTriggerEvaluationParams,

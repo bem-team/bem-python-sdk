@@ -28,6 +28,7 @@ __all__ = [
     "EnrichFunction",
     "ParseFunction",
     "RenderFunction",
+    "EvaluationFunction",
 ]
 
 
@@ -350,6 +351,29 @@ class RenderFunction(TypedDict, total=False):
     """Array of tags to categorize and organize functions."""
 
 
+class EvaluationFunction(TypedDict, total=False):
+    evaluation_version: Required[Annotated[str, PropertyInfo(alias="evaluationVersion")]]
+    """Evaluation version to run (e.g.
+
+    `0.1.0-gemini`). Required at create time. Update bodies may omit this to leave
+    the current version in place.
+    """
+
+    function_name: Required[Annotated[str, PropertyInfo(alias="functionName")]]
+    """Name of function. Must be UNIQUE on a per-environment basis."""
+
+    type: Required[Literal["evaluation"]]
+
+    display_name: Annotated[str, PropertyInfo(alias="displayName")]
+    """Display name of function.
+
+    Human-readable name to help you identify the function.
+    """
+
+    tags: SequenceNotStr[str]
+    """Array of tags to categorize and organize functions."""
+
+
 CreateFunctionParam: TypeAlias = Union[
     ExtractFunction,
     ClassifyFunction,
@@ -360,4 +384,5 @@ CreateFunctionParam: TypeAlias = Union[
     EnrichFunction,
     ParseFunction,
     RenderFunction,
+    EvaluationFunction,
 ]
