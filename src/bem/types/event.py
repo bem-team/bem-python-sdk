@@ -1244,9 +1244,6 @@ class EvaluationEvent(BaseModel):
     status: Literal["success", "failed"]
     """Terminal status of the evaluation run."""
 
-    transform_id: str = FieldInfo(alias="transformId")
-    """Unique ID of the transformation that was evaluated."""
-
     call_id: Optional[str] = FieldInfo(alias="callID", default=None)
     """Unique identifier of workflow call that this event is associated with."""
 
@@ -1271,6 +1268,26 @@ class EvaluationEvent(BaseModel):
     """The inbound email that triggered this event."""
 
     metadata: Optional[EvaluationEventMetadata] = None
+
+    source_event_id: Optional[str] = FieldInfo(alias="sourceEventID", default=None)
+    """Event ID of the graded event.
+
+    Populated for evaluations triggered by a wired workflow Evaluation node,
+    regardless of source type. Absent for evaluations triggered via `POST /v3/eval`
+    or the account-wide auto-evaluation setting, neither of which track it today.
+    """
+
+    transform_id: Optional[str] = FieldInfo(alias="transformId", default=None)
+    """Unique ID of the transformation that was evaluated.
+
+    Populated only for an evaluation with no `sourceEventID` — i.e. one triggered
+    via `POST /v3/eval` or the account-wide auto-evaluation setting, the two paths
+    that still identify by transform ID alone. Mutually exclusive with
+    `sourceEventID`: a workflow-triggered evaluation of Extract/
+    Transform/Analyze/Join has a real transformation too, but reports it as
+    `sourceEventID` instead, since `GET /v3/eval/results?eventIDs=...` already
+    resolves an event ID to its transform ID for that case.
+    """
 
     workflow_id: Optional[str] = FieldInfo(alias="workflowID", default=None)
     """Unique identifier of workflow that this event is associated with."""
