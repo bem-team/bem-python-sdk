@@ -25,8 +25,8 @@ class EvalTriggerEvaluationParams(TypedDict, total=False):
     """
 
     evaluation_version: Annotated[str, PropertyInfo(alias="evaluationVersion")]
-    """Optional evaluation version (e.g.
+    """Optional evaluation version (`0.1.0-gemini` or `0.2.0`).
 
-    `0.1.0-gemini`). When omitted the server's default evaluation version is used.
-    Mutually exclusive with `evaluationFunctionVersion`.
+    When omitted the server's default evaluation version is used. Mutually exclusive
+    with `evaluationFunctionVersion`.
     """

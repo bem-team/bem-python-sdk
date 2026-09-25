@@ -2003,7 +2003,7 @@ class FunctionsResource(SyncAPIResource):
         function_name: str,
         confidence_levels: Iterable[int] | Omit = omit,
         confidence_method: Literal["wald", "wilson"] | Omit = omit,
-        evaluation_version: Literal["0.1.0-gemini"] | Omit = omit,
+        evaluation_version: Literal["0.1.0-gemini", "0.2.0"] | Omit = omit,
         function_version_num: int | Omit = omit,
         is_regression: bool | Omit = omit,
         margin_of_error: float | Omit = omit,
@@ -2050,7 +2050,7 @@ class FunctionsResource(SyncAPIResource):
               - "wilson": Wilson score interval (more robust for extreme rates)
 
           evaluation_version: Optional evaluation version to filter evaluations by. Must be one of the
-              supported versions. If not provided, defaults to "0.1.0-gemini".
+              supported versions. If not provided, defaults to "0.2.0".
 
           function_version_num: Optional function version number to analyze. If not provided, uses the
               latest/current version of the function.
@@ -4135,7 +4135,7 @@ class AsyncFunctionsResource(AsyncAPIResource):
         function_name: str,
         confidence_levels: Iterable[int] | Omit = omit,
         confidence_method: Literal["wald", "wilson"] | Omit = omit,
-        evaluation_version: Literal["0.1.0-gemini"] | Omit = omit,
+        evaluation_version: Literal["0.1.0-gemini", "0.2.0"] | Omit = omit,
         function_version_num: int | Omit = omit,
         is_regression: bool | Omit = omit,
         margin_of_error: float | Omit = omit,
@@ -4182,7 +4182,7 @@ class AsyncFunctionsResource(AsyncAPIResource):
               - "wilson": Wilson score interval (more robust for extreme rates)
 
           evaluation_version: Optional evaluation version to filter evaluations by. Must be one of the
-              supported versions. If not provided, defaults to "0.1.0-gemini".
+              supported versions. If not provided, defaults to "0.2.0".
 
           function_version_num: Optional function version number to analyze. If not provided, uses the
               latest/current version of the function.

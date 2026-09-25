@@ -234,8 +234,8 @@ class EvalResource(SyncAPIResource):
               evaluation version should be used instead of `evaluationVersion`. Mutually
               exclusive with `evaluationVersion`.
 
-          evaluation_version: Optional evaluation version (e.g. `0.1.0-gemini`). When omitted the server's
-              default evaluation version is used. Mutually exclusive with
+          evaluation_version: Optional evaluation version (`0.1.0-gemini` or `0.2.0`). When omitted the
+              server's default evaluation version is used. Mutually exclusive with
               `evaluationFunctionVersion`.
 
           extra_headers: Send extra headers
@@ -459,8 +459,8 @@ class AsyncEvalResource(AsyncAPIResource):
               evaluation version should be used instead of `evaluationVersion`. Mutually
               exclusive with `evaluationVersion`.
 
-          evaluation_version: Optional evaluation version (e.g. `0.1.0-gemini`). When omitted the server's
-              default evaluation version is used. Mutually exclusive with
+          evaluation_version: Optional evaluation version (`0.1.0-gemini` or `0.2.0`). When omitted the
+              server's default evaluation version is used. Mutually exclusive with
               `evaluationFunctionVersion`.
 
           extra_headers: Send extra headers
