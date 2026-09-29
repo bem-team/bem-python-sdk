@@ -66,6 +66,16 @@ class CreateExtractFunction(TypedDict, total=False):
     Increases total latency. Compatible with `enableBoundingBoxes`.
     """
 
+    super_extract: Annotated[bool, PropertyInfo(alias="superExtract")]
+    """Whether super extract is enabled.
+
+    When true, a PDF of five or more pages is extracted in page chunks, and each
+    chunk runs with context read from the whole document. A PDF too short to split,
+    an output schema with no top-level array field, any other file type, and a
+    function with `enableBoundingBoxes` set all extract on the standard path
+    instead.
+    """
+
     tabular_chunking_enabled: Annotated[bool, PropertyInfo(alias="tabularChunkingEnabled")]
     """Whether tabular chunking is enabled.
 

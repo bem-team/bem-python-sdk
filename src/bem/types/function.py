@@ -114,6 +114,16 @@ class ExtractFunction(BaseModel):
     Increases total latency.
     """
 
+    super_extract: bool = FieldInfo(alias="superExtract")
+    """Whether super extract is enabled.
+
+    When true, a PDF of five or more pages is extracted in page chunks, and each
+    chunk runs with context read from the whole document. A PDF too short to split,
+    an output schema with no top-level array field, any other file type, and a
+    function with `enableBoundingBoxes` set all extract on the standard path
+    instead.
+    """
+
     type: Literal["extract"]
 
     version_num: int = FieldInfo(alias="versionNum")

@@ -44,6 +44,7 @@ class TestFunctions:
             output_schema={},
             output_schema_name="outputSchemaName",
             pre_count=True,
+            super_extract=True,
             tabular_chunking_enabled=True,
             tags=["string"],
         )
@@ -673,6 +674,7 @@ class TestFunctions:
             output_schema={},
             output_schema_name="outputSchemaName",
             pre_count=True,
+            super_extract=True,
             tabular_chunking_enabled=True,
             tags=["string"],
         )
@@ -1581,6 +1583,7 @@ class TestAsyncFunctions:
             output_schema={},
             output_schema_name="outputSchemaName",
             pre_count=True,
+            super_extract=True,
             tabular_chunking_enabled=True,
             tags=["string"],
         )
@@ -2210,6 +2213,7 @@ class TestAsyncFunctions:
             output_schema={},
             output_schema_name="outputSchemaName",
             pre_count=True,
+            super_extract=True,
             tabular_chunking_enabled=True,
             tags=["string"],
         )

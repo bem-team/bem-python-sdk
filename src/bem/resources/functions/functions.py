@@ -187,6 +187,7 @@ class FunctionsResource(SyncAPIResource):
         output_schema: object | Omit = omit,
         output_schema_name: str | Omit = omit,
         pre_count: bool | Omit = omit,
+        super_extract: bool | Omit = omit,
         tabular_chunking_enabled: bool | Omit = omit,
         tags: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -237,6 +238,12 @@ class FunctionsResource(SyncAPIResource):
           pre_count:
               Reducing the risk of the model stopping early on long documents. Trade-off:
               Increases total latency. Compatible with `enableBoundingBoxes`.
+
+          super_extract: Whether super extract is enabled. When true, a PDF of five or more pages is
+              extracted in page chunks, and each chunk runs with context read from the whole
+              document. A PDF too short to split, an output schema with no top-level array
+              field, any other file type, and a function with `enableBoundingBoxes` set all
+              extract on the standard path instead.
 
           tabular_chunking_enabled: Whether tabular chunking is enabled. When true, tables in CSV/Excel files are
               processed in row batches rather than all at once.
@@ -885,6 +892,7 @@ class FunctionsResource(SyncAPIResource):
         output_schema: object | Omit = omit,
         output_schema_name: str | Omit = omit,
         pre_count: bool | Omit = omit,
+        super_extract: bool | Omit = omit,
         tabular_chunking_enabled: bool | Omit = omit,
         tags: SequenceNotStr[str] | Omit = omit,
         classifications: Iterable[ClassificationListItemParam] | Omit = omit,
@@ -924,6 +932,7 @@ class FunctionsResource(SyncAPIResource):
                     "output_schema": output_schema,
                     "output_schema_name": output_schema_name,
                     "pre_count": pre_count,
+                    "super_extract": super_extract,
                     "tabular_chunking_enabled": tabular_chunking_enabled,
                     "tags": tags,
                     "classifications": classifications,
@@ -1013,6 +1022,7 @@ class FunctionsResource(SyncAPIResource):
         output_schema: object | Omit = omit,
         output_schema_name: str | Omit = omit,
         pre_count: bool | Omit = omit,
+        super_extract: bool | Omit = omit,
         tabular_chunking_enabled: bool | Omit = omit,
         tags: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -1063,6 +1073,12 @@ class FunctionsResource(SyncAPIResource):
           pre_count:
               Reducing the risk of the model stopping early on long documents. Trade-off:
               Increases total latency. Compatible with `enableBoundingBoxes`.
+
+          super_extract: Whether super extract is enabled. When true, a PDF of five or more pages is
+              extracted in page chunks, and each chunk runs with context read from the whole
+              document. A PDF too short to split, an output schema with no top-level array
+              field, any other file type, and a function with `enableBoundingBoxes` set all
+              extract on the standard path instead.
 
           tabular_chunking_enabled: Whether tabular chunking is enabled. When true, tables in CSV/Excel files are
               processed in row batches rather than all at once.
@@ -1707,6 +1723,7 @@ class FunctionsResource(SyncAPIResource):
         output_schema: object | Omit = omit,
         output_schema_name: str | Omit = omit,
         pre_count: bool | Omit = omit,
+        super_extract: bool | Omit = omit,
         tabular_chunking_enabled: bool | Omit = omit,
         tags: SequenceNotStr[str] | Omit = omit,
         classifications: Iterable[ClassificationListItemParam] | Omit = omit,
@@ -1748,6 +1765,7 @@ class FunctionsResource(SyncAPIResource):
                     "output_schema": output_schema,
                     "output_schema_name": output_schema_name,
                     "pre_count": pre_count,
+                    "super_extract": super_extract,
                     "tabular_chunking_enabled": tabular_chunking_enabled,
                     "tags": tags,
                     "classifications": classifications,
@@ -2319,6 +2337,7 @@ class AsyncFunctionsResource(AsyncAPIResource):
         output_schema: object | Omit = omit,
         output_schema_name: str | Omit = omit,
         pre_count: bool | Omit = omit,
+        super_extract: bool | Omit = omit,
         tabular_chunking_enabled: bool | Omit = omit,
         tags: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -2369,6 +2388,12 @@ class AsyncFunctionsResource(AsyncAPIResource):
           pre_count:
               Reducing the risk of the model stopping early on long documents. Trade-off:
               Increases total latency. Compatible with `enableBoundingBoxes`.
+
+          super_extract: Whether super extract is enabled. When true, a PDF of five or more pages is
+              extracted in page chunks, and each chunk runs with context read from the whole
+              document. A PDF too short to split, an output schema with no top-level array
+              field, any other file type, and a function with `enableBoundingBoxes` set all
+              extract on the standard path instead.
 
           tabular_chunking_enabled: Whether tabular chunking is enabled. When true, tables in CSV/Excel files are
               processed in row batches rather than all at once.
@@ -3017,6 +3042,7 @@ class AsyncFunctionsResource(AsyncAPIResource):
         output_schema: object | Omit = omit,
         output_schema_name: str | Omit = omit,
         pre_count: bool | Omit = omit,
+        super_extract: bool | Omit = omit,
         tabular_chunking_enabled: bool | Omit = omit,
         tags: SequenceNotStr[str] | Omit = omit,
         classifications: Iterable[ClassificationListItemParam] | Omit = omit,
@@ -3056,6 +3082,7 @@ class AsyncFunctionsResource(AsyncAPIResource):
                     "output_schema": output_schema,
                     "output_schema_name": output_schema_name,
                     "pre_count": pre_count,
+                    "super_extract": super_extract,
                     "tabular_chunking_enabled": tabular_chunking_enabled,
                     "tags": tags,
                     "classifications": classifications,
@@ -3145,6 +3172,7 @@ class AsyncFunctionsResource(AsyncAPIResource):
         output_schema: object | Omit = omit,
         output_schema_name: str | Omit = omit,
         pre_count: bool | Omit = omit,
+        super_extract: bool | Omit = omit,
         tabular_chunking_enabled: bool | Omit = omit,
         tags: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -3195,6 +3223,12 @@ class AsyncFunctionsResource(AsyncAPIResource):
           pre_count:
               Reducing the risk of the model stopping early on long documents. Trade-off:
               Increases total latency. Compatible with `enableBoundingBoxes`.
+
+          super_extract: Whether super extract is enabled. When true, a PDF of five or more pages is
+              extracted in page chunks, and each chunk runs with context read from the whole
+              document. A PDF too short to split, an output schema with no top-level array
+              field, any other file type, and a function with `enableBoundingBoxes` set all
+              extract on the standard path instead.
 
           tabular_chunking_enabled: Whether tabular chunking is enabled. When true, tables in CSV/Excel files are
               processed in row batches rather than all at once.
@@ -3839,6 +3873,7 @@ class AsyncFunctionsResource(AsyncAPIResource):
         output_schema: object | Omit = omit,
         output_schema_name: str | Omit = omit,
         pre_count: bool | Omit = omit,
+        super_extract: bool | Omit = omit,
         tabular_chunking_enabled: bool | Omit = omit,
         tags: SequenceNotStr[str] | Omit = omit,
         classifications: Iterable[ClassificationListItemParam] | Omit = omit,
@@ -3880,6 +3915,7 @@ class AsyncFunctionsResource(AsyncAPIResource):
                     "output_schema": output_schema,
                     "output_schema_name": output_schema_name,
                     "pre_count": pre_count,
+                    "super_extract": super_extract,
                     "tabular_chunking_enabled": tabular_chunking_enabled,
                     "tags": tags,
                     "classifications": classifications,
