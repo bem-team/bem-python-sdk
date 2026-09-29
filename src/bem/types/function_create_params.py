@@ -60,12 +60,6 @@ class CreateExtractFunction(TypedDict, total=False):
     output_schema_name: Annotated[str, PropertyInfo(alias="outputSchemaName")]
     """Name of output schema object."""
 
-    pre_count: Annotated[bool, PropertyInfo(alias="preCount")]
-    """
-    Reducing the risk of the model stopping early on long documents. Trade-off:
-    Increases total latency. Compatible with `enableBoundingBoxes`.
-    """
-
     super_extract: Annotated[bool, PropertyInfo(alias="superExtract")]
     """Whether super extract is enabled.
 

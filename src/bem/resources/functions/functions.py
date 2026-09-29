@@ -186,7 +186,6 @@ class FunctionsResource(SyncAPIResource):
         enable_bounding_boxes: bool | Omit = omit,
         output_schema: object | Omit = omit,
         output_schema_name: str | Omit = omit,
-        pre_count: bool | Omit = omit,
         super_extract: bool | Omit = omit,
         tabular_chunking_enabled: bool | Omit = omit,
         tags: SequenceNotStr[str] | Omit = omit,
@@ -234,10 +233,6 @@ class FunctionsResource(SyncAPIResource):
           output_schema: Desired output structure defined in standard JSON Schema convention.
 
           output_schema_name: Name of output schema object.
-
-          pre_count:
-              Reducing the risk of the model stopping early on long documents. Trade-off:
-              Increases total latency. Compatible with `enableBoundingBoxes`.
 
           super_extract: Whether super extract is enabled. When true, a PDF of five or more pages is
               extracted in page chunks, and each chunk runs with context read from the whole
@@ -891,7 +886,6 @@ class FunctionsResource(SyncAPIResource):
         enable_bounding_boxes: bool | Omit = omit,
         output_schema: object | Omit = omit,
         output_schema_name: str | Omit = omit,
-        pre_count: bool | Omit = omit,
         super_extract: bool | Omit = omit,
         tabular_chunking_enabled: bool | Omit = omit,
         tags: SequenceNotStr[str] | Omit = omit,
@@ -931,7 +925,6 @@ class FunctionsResource(SyncAPIResource):
                     "enable_bounding_boxes": enable_bounding_boxes,
                     "output_schema": output_schema,
                     "output_schema_name": output_schema_name,
-                    "pre_count": pre_count,
                     "super_extract": super_extract,
                     "tabular_chunking_enabled": tabular_chunking_enabled,
                     "tags": tags,
@@ -1021,7 +1014,6 @@ class FunctionsResource(SyncAPIResource):
         function_name: str | Omit = omit,
         output_schema: object | Omit = omit,
         output_schema_name: str | Omit = omit,
-        pre_count: bool | Omit = omit,
         super_extract: bool | Omit = omit,
         tabular_chunking_enabled: bool | Omit = omit,
         tags: SequenceNotStr[str] | Omit = omit,
@@ -1069,10 +1061,6 @@ class FunctionsResource(SyncAPIResource):
           output_schema: Desired output structure defined in standard JSON Schema convention.
 
           output_schema_name: Name of output schema object.
-
-          pre_count:
-              Reducing the risk of the model stopping early on long documents. Trade-off:
-              Increases total latency. Compatible with `enableBoundingBoxes`.
 
           super_extract: Whether super extract is enabled. When true, a PDF of five or more pages is
               extracted in page chunks, and each chunk runs with context read from the whole
@@ -1722,7 +1710,6 @@ class FunctionsResource(SyncAPIResource):
         function_name: str | Omit = omit,
         output_schema: object | Omit = omit,
         output_schema_name: str | Omit = omit,
-        pre_count: bool | Omit = omit,
         super_extract: bool | Omit = omit,
         tabular_chunking_enabled: bool | Omit = omit,
         tags: SequenceNotStr[str] | Omit = omit,
@@ -1764,7 +1751,6 @@ class FunctionsResource(SyncAPIResource):
                     "function_name": function_name,
                     "output_schema": output_schema,
                     "output_schema_name": output_schema_name,
-                    "pre_count": pre_count,
                     "super_extract": super_extract,
                     "tabular_chunking_enabled": tabular_chunking_enabled,
                     "tags": tags,
@@ -2336,7 +2322,6 @@ class AsyncFunctionsResource(AsyncAPIResource):
         enable_bounding_boxes: bool | Omit = omit,
         output_schema: object | Omit = omit,
         output_schema_name: str | Omit = omit,
-        pre_count: bool | Omit = omit,
         super_extract: bool | Omit = omit,
         tabular_chunking_enabled: bool | Omit = omit,
         tags: SequenceNotStr[str] | Omit = omit,
@@ -2384,10 +2369,6 @@ class AsyncFunctionsResource(AsyncAPIResource):
           output_schema: Desired output structure defined in standard JSON Schema convention.
 
           output_schema_name: Name of output schema object.
-
-          pre_count:
-              Reducing the risk of the model stopping early on long documents. Trade-off:
-              Increases total latency. Compatible with `enableBoundingBoxes`.
 
           super_extract: Whether super extract is enabled. When true, a PDF of five or more pages is
               extracted in page chunks, and each chunk runs with context read from the whole
@@ -3041,7 +3022,6 @@ class AsyncFunctionsResource(AsyncAPIResource):
         enable_bounding_boxes: bool | Omit = omit,
         output_schema: object | Omit = omit,
         output_schema_name: str | Omit = omit,
-        pre_count: bool | Omit = omit,
         super_extract: bool | Omit = omit,
         tabular_chunking_enabled: bool | Omit = omit,
         tags: SequenceNotStr[str] | Omit = omit,
@@ -3081,7 +3061,6 @@ class AsyncFunctionsResource(AsyncAPIResource):
                     "enable_bounding_boxes": enable_bounding_boxes,
                     "output_schema": output_schema,
                     "output_schema_name": output_schema_name,
-                    "pre_count": pre_count,
                     "super_extract": super_extract,
                     "tabular_chunking_enabled": tabular_chunking_enabled,
                     "tags": tags,
@@ -3171,7 +3150,6 @@ class AsyncFunctionsResource(AsyncAPIResource):
         function_name: str | Omit = omit,
         output_schema: object | Omit = omit,
         output_schema_name: str | Omit = omit,
-        pre_count: bool | Omit = omit,
         super_extract: bool | Omit = omit,
         tabular_chunking_enabled: bool | Omit = omit,
         tags: SequenceNotStr[str] | Omit = omit,
@@ -3219,10 +3197,6 @@ class AsyncFunctionsResource(AsyncAPIResource):
           output_schema: Desired output structure defined in standard JSON Schema convention.
 
           output_schema_name: Name of output schema object.
-
-          pre_count:
-              Reducing the risk of the model stopping early on long documents. Trade-off:
-              Increases total latency. Compatible with `enableBoundingBoxes`.
 
           super_extract: Whether super extract is enabled. When true, a PDF of five or more pages is
               extracted in page chunks, and each chunk runs with context read from the whole
@@ -3872,7 +3846,6 @@ class AsyncFunctionsResource(AsyncAPIResource):
         function_name: str | Omit = omit,
         output_schema: object | Omit = omit,
         output_schema_name: str | Omit = omit,
-        pre_count: bool | Omit = omit,
         super_extract: bool | Omit = omit,
         tabular_chunking_enabled: bool | Omit = omit,
         tags: SequenceNotStr[str] | Omit = omit,
@@ -3914,7 +3887,6 @@ class AsyncFunctionsResource(AsyncAPIResource):
                     "function_name": function_name,
                     "output_schema": output_schema,
                     "output_schema_name": output_schema_name,
-                    "pre_count": pre_count,
                     "super_extract": super_extract,
                     "tabular_chunking_enabled": tabular_chunking_enabled,
                     "tags": tags,
