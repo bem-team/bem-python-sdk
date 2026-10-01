@@ -40,6 +40,30 @@ class ClassifyWebhookEvent(BaseModel):
     call_id: Optional[str] = FieldInfo(alias="callID", default=None)
     """Unique identifier of workflow call that this event is associated with."""
 
+    confidence: Optional[float] = None
+    """Confidence in `choice`, in the range [0, 1].
+
+    Derived from `probabilities`; it is not itself a probability. Its value depends
+    on how many classifications remained after the regex and email prefilters, so it
+    is not comparable across calls that offered the model a different number of
+    classifications.
+
+    Present only when the classification model reports it. Omitted otherwise: for
+    models that do not report confidence, a fallback to another model, a single
+    remaining candidate, or a document with no extractable text classified from the
+    file directly.
+
+    Distinct from the Evaluation `confidenceScore`, which an evaluator assigns per
+    field.
+    """
+
+    corrected_choice: Optional[str] = FieldInfo(alias="correctedChoice", default=None)
+    """
+    The classification a user submitted as a correction through event feedback
+    (`POST /v3/events/{eventID}/feedback`). Omitted until a correction is recorded.
+    `choice` keeps the classification the function originally produced.
+    """
+
     created_at: Optional[datetime] = FieldInfo(alias="createdAt", default=None)
     """Timestamp indicating when the event was created."""
 
@@ -58,6 +82,16 @@ class ClassifyWebhookEvent(BaseModel):
     """The inbound email that triggered this event."""
 
     metadata: Optional[Metadata] = None
+
+    probabilities: Optional[object] = None
+    """
+    The model's probability for each classification, keyed by classification name,
+    with values in the range [0, 1]. Covers only the classifications offered to the
+    model, that is, those left after the regex and email prefilters; declared
+    classifications that were filtered out are absent.
+
+    Present and absent under the same conditions as `confidence`.
+    """
 
     s3_url: Optional[str] = FieldInfo(alias="s3URL", default=None)
     """The presigned S3 URL of the file that was classified."""
