@@ -1,6 +1,6 @@
 # File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
-from typing import List, Optional
+from typing import Dict, List, Optional
 from datetime import datetime
 from typing_extensions import Literal
 
@@ -34,6 +34,17 @@ class PrintPageOutput(BaseModel):
 
 
 class SemanticPageOutputItem(BaseModel):
+    confidence: Optional[float] = None
+    """
+    Confidence in this item as a whole, its class and its page range together, in
+    the range [0, 1]. It is the lowest of the model's probability for `itemClass`
+    averaged over the item's pages, and its probabilities that the item starts on
+    `pageStart` and ends on `pageEnd`.
+
+    Present only when the split model reports it. Omitted otherwise: for models that
+    do not report confidence, or a fallback to another model.
+    """
+
     item_class: Optional[str] = FieldInfo(alias="itemClass", default=None)
 
     item_class_count: Optional[int] = FieldInfo(alias="itemClassCount", default=None)
@@ -47,6 +58,16 @@ class SemanticPageOutputItem(BaseModel):
     page_end: Optional[int] = FieldInfo(alias="pageEnd", default=None)
 
     page_start: Optional[int] = FieldInfo(alias="pageStart", default=None)
+
+    probabilities: Optional[Dict[str, float]] = None
+    """
+    The model's probability for each item class, keyed by item class name, with
+    values in the range [0, 1], averaged over the item's pages. The values can sum
+    to less than 1: the rest is the model's probability that a page matches none of
+    the item classes.
+
+    Present and absent under the same conditions as `confidence`.
+    """
 
     s3_url: Optional[str] = FieldInfo(alias="s3URL", default=None)
 
