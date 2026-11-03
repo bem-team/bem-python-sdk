@@ -112,7 +112,7 @@ class ResultsResource(SyncAPIResource):
         all keyed by event KSUID regardless of which input form was used.
 
         Args:
-          evaluation_version: Optional evaluation version filter.
+          evaluation_version: Deprecated. Accepted and ignored.
 
           event_ids: Comma-separated list of event KSUIDs to fetch results for. Between 1 and 100 IDs
               per request. Mutually exclusive with `transformationIDs`.
@@ -240,7 +240,7 @@ class AsyncResultsResource(AsyncAPIResource):
         all keyed by event KSUID regardless of which input form was used.
 
         Args:
-          evaluation_version: Optional evaluation version filter.
+          evaluation_version: Deprecated. Accepted and ignored.
 
           event_ids: Comma-separated list of event KSUIDs to fetch results for. Between 1 and 100 IDs
               per request. Mutually exclusive with `transformationIDs`.

@@ -230,13 +230,10 @@ class EvalResource(SyncAPIResource):
         Args:
           transformation_ids: Transformation IDs to evaluate. Up to 100 per request.
 
-          evaluation_function_version: Optional reference to a versioned Evaluation function whose configured
-              evaluation version should be used instead of `evaluationVersion`. Mutually
-              exclusive with `evaluationVersion`.
+          evaluation_function_version: Optional reference to a versioned Evaluation function. It must name a function
+              of type `evaluation`.
 
-          evaluation_version: Optional evaluation version (`0.1.0-gemini` or `0.2.0`). When omitted the
-              server's default evaluation version is used. Mutually exclusive with
-              `evaluationFunctionVersion`.
+          evaluation_version: Deprecated. Accepted and ignored.
 
           extra_headers: Send extra headers
 
@@ -455,13 +452,10 @@ class AsyncEvalResource(AsyncAPIResource):
         Args:
           transformation_ids: Transformation IDs to evaluate. Up to 100 per request.
 
-          evaluation_function_version: Optional reference to a versioned Evaluation function whose configured
-              evaluation version should be used instead of `evaluationVersion`. Mutually
-              exclusive with `evaluationVersion`.
+          evaluation_function_version: Optional reference to a versioned Evaluation function. It must name a function
+              of type `evaluation`.
 
-          evaluation_version: Optional evaluation version (`0.1.0-gemini` or `0.2.0`). When omitted the
-              server's default evaluation version is used. Mutually exclusive with
-              `evaluationFunctionVersion`.
+          evaluation_version: Deprecated. Accepted and ignored.
 
           extra_headers: Send extra headers
 

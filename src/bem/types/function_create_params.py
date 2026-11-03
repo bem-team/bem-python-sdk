@@ -356,13 +356,6 @@ class CreateRenderFunction(TypedDict, total=False):
 
 
 class CreateEvaluationFunction(TypedDict, total=False):
-    evaluation_version: Required[Annotated[str, PropertyInfo(alias="evaluationVersion")]]
-    """Evaluation version to run (e.g.
-
-    `0.1.0-gemini`). Required at create time. Update bodies may omit this to leave
-    the current version in place.
-    """
-
     function_name: Required[Annotated[str, PropertyInfo(alias="functionName")]]
     """Name of function. Must be UNIQUE on a per-environment basis."""
 
@@ -373,6 +366,9 @@ class CreateEvaluationFunction(TypedDict, total=False):
 
     Human-readable name to help you identify the function.
     """
+
+    evaluation_version: Annotated[str, PropertyInfo(alias="evaluationVersion")]
+    """Deprecated. Accepted and ignored."""
 
     tags: SequenceNotStr[str]
     """Array of tags to categorize and organize functions."""

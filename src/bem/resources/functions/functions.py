@@ -808,10 +808,10 @@ class FunctionsResource(SyncAPIResource):
     def create(
         self,
         *,
-        evaluation_version: str,
         function_name: str,
         type: Literal["evaluation"],
         display_name: str | Omit = omit,
+        evaluation_version: str | Omit = omit,
         tags: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -844,12 +844,11 @@ class FunctionsResource(SyncAPIResource):
         configuration remains immutable and addressable.
 
         Args:
-          evaluation_version: Evaluation version to run (e.g. `0.1.0-gemini`). Required at create time. Update
-              bodies may omit this to leave the current version in place.
-
           function_name: Name of function. Must be UNIQUE on a per-environment basis.
 
           display_name: Display name of function. Human-readable name to help you identify the function.
+
+          evaluation_version: Deprecated. Accepted and ignored.
 
           tags: Array of tags to categorize and organize functions.
 
@@ -863,11 +862,7 @@ class FunctionsResource(SyncAPIResource):
         """
         ...
 
-    @required_args(
-        ["function_name", "type"],
-        ["function_name", "render_config", "type"],
-        ["evaluation_version", "function_name", "type"],
-    )
+    @required_args(["function_name", "type"], ["function_name", "render_config", "type"])
     def create(
         self,
         *,
@@ -1674,7 +1669,7 @@ class FunctionsResource(SyncAPIResource):
         Args:
           display_name: Display name of function. Human-readable name to help you identify the function.
 
-          evaluation_version: Evaluation version to run (e.g. `0.1.0-gemini`).
+          evaluation_version: Deprecated. Accepted and ignored.
 
           function_name: Name of function. Must be UNIQUE on a per-environment basis.
 
@@ -2007,7 +2002,7 @@ class FunctionsResource(SyncAPIResource):
         function_name: str,
         confidence_levels: Iterable[int] | Omit = omit,
         confidence_method: Literal["wald", "wilson"] | Omit = omit,
-        evaluation_version: Literal["0.1.0-gemini", "0.2.0"] | Omit = omit,
+        evaluation_version: str | Omit = omit,
         function_version_num: int | Omit = omit,
         is_regression: bool | Omit = omit,
         margin_of_error: float | Omit = omit,
@@ -2053,8 +2048,7 @@ class FunctionsResource(SyncAPIResource):
               - "wald": Normal approximation method (faster, standard)
               - "wilson": Wilson score interval (more robust for extreme rates)
 
-          evaluation_version: Optional evaluation version to filter evaluations by. Must be one of the
-              supported versions. If not provided, defaults to "0.2.0".
+          evaluation_version: Deprecated. Accepted and ignored.
 
           function_version_num: Optional function version number to analyze. If not provided, uses the
               latest/current version of the function.
@@ -2944,10 +2938,10 @@ class AsyncFunctionsResource(AsyncAPIResource):
     async def create(
         self,
         *,
-        evaluation_version: str,
         function_name: str,
         type: Literal["evaluation"],
         display_name: str | Omit = omit,
+        evaluation_version: str | Omit = omit,
         tags: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -2980,12 +2974,11 @@ class AsyncFunctionsResource(AsyncAPIResource):
         configuration remains immutable and addressable.
 
         Args:
-          evaluation_version: Evaluation version to run (e.g. `0.1.0-gemini`). Required at create time. Update
-              bodies may omit this to leave the current version in place.
-
           function_name: Name of function. Must be UNIQUE on a per-environment basis.
 
           display_name: Display name of function. Human-readable name to help you identify the function.
+
+          evaluation_version: Deprecated. Accepted and ignored.
 
           tags: Array of tags to categorize and organize functions.
 
@@ -2999,11 +2992,7 @@ class AsyncFunctionsResource(AsyncAPIResource):
         """
         ...
 
-    @required_args(
-        ["function_name", "type"],
-        ["function_name", "render_config", "type"],
-        ["evaluation_version", "function_name", "type"],
-    )
+    @required_args(["function_name", "type"], ["function_name", "render_config", "type"])
     async def create(
         self,
         *,
@@ -3810,7 +3799,7 @@ class AsyncFunctionsResource(AsyncAPIResource):
         Args:
           display_name: Display name of function. Human-readable name to help you identify the function.
 
-          evaluation_version: Evaluation version to run (e.g. `0.1.0-gemini`).
+          evaluation_version: Deprecated. Accepted and ignored.
 
           function_name: Name of function. Must be UNIQUE on a per-environment basis.
 
@@ -4143,7 +4132,7 @@ class AsyncFunctionsResource(AsyncAPIResource):
         function_name: str,
         confidence_levels: Iterable[int] | Omit = omit,
         confidence_method: Literal["wald", "wilson"] | Omit = omit,
-        evaluation_version: Literal["0.1.0-gemini", "0.2.0"] | Omit = omit,
+        evaluation_version: str | Omit = omit,
         function_version_num: int | Omit = omit,
         is_regression: bool | Omit = omit,
         margin_of_error: float | Omit = omit,
@@ -4189,8 +4178,7 @@ class AsyncFunctionsResource(AsyncAPIResource):
               - "wald": Normal approximation method (faster, standard)
               - "wilson": Wilson score interval (more robust for extreme rates)
 
-          evaluation_version: Optional evaluation version to filter evaluations by. Must be one of the
-              supported versions. If not provided, defaults to "0.2.0".
+          evaluation_version: Deprecated. Accepted and ignored.
 
           function_version_num: Optional function version number to analyze. If not provided, uses the
               latest/current version of the function.

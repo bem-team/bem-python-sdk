@@ -18,15 +18,10 @@ class EvalTriggerEvaluationParams(TypedDict, total=False):
     evaluation_function_version: Annotated[
         FunctionVersionIdentifierParam, PropertyInfo(alias="evaluationFunctionVersion")
     ]
-    """
-    Optional reference to a versioned Evaluation function whose configured
-    evaluation version should be used instead of `evaluationVersion`. Mutually
-    exclusive with `evaluationVersion`.
+    """Optional reference to a versioned Evaluation function.
+
+    It must name a function of type `evaluation`.
     """
 
     evaluation_version: Annotated[str, PropertyInfo(alias="evaluationVersion")]
-    """Optional evaluation version (`0.1.0-gemini` or `0.2.0`).
-
-    When omitted the server's default evaluation version is used. Mutually exclusive
-    with `evaluationFunctionVersion`.
-    """
+    """Deprecated. Accepted and ignored."""

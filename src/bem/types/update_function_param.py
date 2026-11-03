@@ -379,7 +379,7 @@ class EvaluationFunction(TypedDict, total=False):
     """
 
     evaluation_version: Annotated[str, PropertyInfo(alias="evaluationVersion")]
-    """Evaluation version to run (e.g. `0.1.0-gemini`)."""
+    """Deprecated. Accepted and ignored."""
 
     function_name: Annotated[str, PropertyInfo(alias="functionName")]
     """Name of function. Must be UNIQUE on a per-environment basis."""

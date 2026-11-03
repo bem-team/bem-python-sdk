@@ -553,7 +553,6 @@ class TestFunctions:
     @parametrize
     def test_method_create_overload_10(self, client: Bem) -> None:
         function = client.functions.create(
-            evaluation_version="evaluationVersion",
             function_name="functionName",
             type="evaluation",
         )
@@ -563,10 +562,10 @@ class TestFunctions:
     @parametrize
     def test_method_create_with_all_params_overload_10(self, client: Bem) -> None:
         function = client.functions.create(
-            evaluation_version="evaluationVersion",
             function_name="functionName",
             type="evaluation",
             display_name="displayName",
+            evaluation_version="evaluationVersion",
             tags=["string"],
         )
         assert_matches_type(FunctionResponse, function, path=["response"])
@@ -575,7 +574,6 @@ class TestFunctions:
     @parametrize
     def test_raw_response_create_overload_10(self, client: Bem) -> None:
         response = client.functions.with_raw_response.create(
-            evaluation_version="evaluationVersion",
             function_name="functionName",
             type="evaluation",
         )
@@ -589,7 +587,6 @@ class TestFunctions:
     @parametrize
     def test_streaming_response_create_overload_10(self, client: Bem) -> None:
         with client.functions.with_streaming_response.create(
-            evaluation_version="evaluationVersion",
             function_name="functionName",
             type="evaluation",
         ) as response:
@@ -1471,7 +1468,7 @@ class TestFunctions:
             function_name="invoice-extractor",
             confidence_levels=[0],
             confidence_method="wald",
-            evaluation_version="0.1.0-gemini",
+            evaluation_version="evaluationVersion",
             function_version_num=2,
             is_regression=True,
             margin_of_error=0.05,
@@ -2090,7 +2087,6 @@ class TestAsyncFunctions:
     @parametrize
     async def test_method_create_overload_10(self, async_client: AsyncBem) -> None:
         function = await async_client.functions.create(
-            evaluation_version="evaluationVersion",
             function_name="functionName",
             type="evaluation",
         )
@@ -2100,10 +2096,10 @@ class TestAsyncFunctions:
     @parametrize
     async def test_method_create_with_all_params_overload_10(self, async_client: AsyncBem) -> None:
         function = await async_client.functions.create(
-            evaluation_version="evaluationVersion",
             function_name="functionName",
             type="evaluation",
             display_name="displayName",
+            evaluation_version="evaluationVersion",
             tags=["string"],
         )
         assert_matches_type(FunctionResponse, function, path=["response"])
@@ -2112,7 +2108,6 @@ class TestAsyncFunctions:
     @parametrize
     async def test_raw_response_create_overload_10(self, async_client: AsyncBem) -> None:
         response = await async_client.functions.with_raw_response.create(
-            evaluation_version="evaluationVersion",
             function_name="functionName",
             type="evaluation",
         )
@@ -2126,7 +2121,6 @@ class TestAsyncFunctions:
     @parametrize
     async def test_streaming_response_create_overload_10(self, async_client: AsyncBem) -> None:
         async with async_client.functions.with_streaming_response.create(
-            evaluation_version="evaluationVersion",
             function_name="functionName",
             type="evaluation",
         ) as response:
@@ -3008,7 +3002,7 @@ class TestAsyncFunctions:
             function_name="invoice-extractor",
             confidence_levels=[0],
             confidence_method="wald",
-            evaluation_version="0.1.0-gemini",
+            evaluation_version="evaluationVersion",
             function_version_num=2,
             is_regression=True,
             margin_of_error=0.05,
