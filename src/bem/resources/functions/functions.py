@@ -811,7 +811,6 @@ class FunctionsResource(SyncAPIResource):
         function_name: str,
         type: Literal["evaluation"],
         display_name: str | Omit = omit,
-        evaluation_version: str | Omit = omit,
         tags: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -847,8 +846,6 @@ class FunctionsResource(SyncAPIResource):
           function_name: Name of function. Must be UNIQUE on a per-environment basis.
 
           display_name: Display name of function. Human-readable name to help you identify the function.
-
-          evaluation_version: Deprecated. Accepted and ignored.
 
           tags: Array of tags to categorize and organize functions.
 
@@ -902,7 +899,6 @@ class FunctionsResource(SyncAPIResource):
         extra_config: ParseExtraFunctionConfigParam | Omit = omit,
         parse_config: ParseConfigParam | Omit = omit,
         render_config: RenderConfigInputParam | Omit = omit,
-        evaluation_version: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -941,7 +937,6 @@ class FunctionsResource(SyncAPIResource):
                     "extra_config": extra_config,
                     "parse_config": parse_config,
                     "render_config": render_config,
-                    "evaluation_version": evaluation_version,
                 },
                 function_create_params.FunctionCreateParams,
             ),
@@ -1633,7 +1628,6 @@ class FunctionsResource(SyncAPIResource):
         *,
         type: Literal["evaluation"],
         display_name: str | Omit = omit,
-        evaluation_version: str | Omit = omit,
         function_name: str | Omit = omit,
         tags: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -1668,8 +1662,6 @@ class FunctionsResource(SyncAPIResource):
 
         Args:
           display_name: Display name of function. Human-readable name to help you identify the function.
-
-          evaluation_version: Deprecated. Accepted and ignored.
 
           function_name: Name of function. Must be UNIQUE on a per-environment basis.
 
@@ -1726,7 +1718,6 @@ class FunctionsResource(SyncAPIResource):
         extra_config: ParseExtraFunctionConfigParam | Omit = omit,
         parse_config: ParseConfigParam | Omit = omit,
         render_config: RenderConfigInputParam | Omit = omit,
-        evaluation_version: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -1767,7 +1758,6 @@ class FunctionsResource(SyncAPIResource):
                     "extra_config": extra_config,
                     "parse_config": parse_config,
                     "render_config": render_config,
-                    "evaluation_version": evaluation_version,
                 },
                 function_update_params.FunctionUpdateParams,
             ),
@@ -2002,7 +1992,6 @@ class FunctionsResource(SyncAPIResource):
         function_name: str,
         confidence_levels: Iterable[int] | Omit = omit,
         confidence_method: Literal["wald", "wilson"] | Omit = omit,
-        evaluation_version: str | Omit = omit,
         function_version_num: int | Omit = omit,
         is_regression: bool | Omit = omit,
         margin_of_error: float | Omit = omit,
@@ -2048,8 +2037,6 @@ class FunctionsResource(SyncAPIResource):
               - "wald": Normal approximation method (faster, standard)
               - "wilson": Wilson score interval (more robust for extreme rates)
 
-          evaluation_version: Deprecated. Accepted and ignored.
-
           function_version_num: Optional function version number to analyze. If not provided, uses the
               latest/current version of the function.
 
@@ -2078,7 +2065,6 @@ class FunctionsResource(SyncAPIResource):
                     "function_name": function_name,
                     "confidence_levels": confidence_levels,
                     "confidence_method": confidence_method,
-                    "evaluation_version": evaluation_version,
                     "function_version_num": function_version_num,
                     "is_regression": is_regression,
                     "margin_of_error": margin_of_error,
@@ -2941,7 +2927,6 @@ class AsyncFunctionsResource(AsyncAPIResource):
         function_name: str,
         type: Literal["evaluation"],
         display_name: str | Omit = omit,
-        evaluation_version: str | Omit = omit,
         tags: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -2977,8 +2962,6 @@ class AsyncFunctionsResource(AsyncAPIResource):
           function_name: Name of function. Must be UNIQUE on a per-environment basis.
 
           display_name: Display name of function. Human-readable name to help you identify the function.
-
-          evaluation_version: Deprecated. Accepted and ignored.
 
           tags: Array of tags to categorize and organize functions.
 
@@ -3032,7 +3015,6 @@ class AsyncFunctionsResource(AsyncAPIResource):
         extra_config: ParseExtraFunctionConfigParam | Omit = omit,
         parse_config: ParseConfigParam | Omit = omit,
         render_config: RenderConfigInputParam | Omit = omit,
-        evaluation_version: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -3071,7 +3053,6 @@ class AsyncFunctionsResource(AsyncAPIResource):
                     "extra_config": extra_config,
                     "parse_config": parse_config,
                     "render_config": render_config,
-                    "evaluation_version": evaluation_version,
                 },
                 function_create_params.FunctionCreateParams,
             ),
@@ -3763,7 +3744,6 @@ class AsyncFunctionsResource(AsyncAPIResource):
         *,
         type: Literal["evaluation"],
         display_name: str | Omit = omit,
-        evaluation_version: str | Omit = omit,
         function_name: str | Omit = omit,
         tags: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -3798,8 +3778,6 @@ class AsyncFunctionsResource(AsyncAPIResource):
 
         Args:
           display_name: Display name of function. Human-readable name to help you identify the function.
-
-          evaluation_version: Deprecated. Accepted and ignored.
 
           function_name: Name of function. Must be UNIQUE on a per-environment basis.
 
@@ -3856,7 +3834,6 @@ class AsyncFunctionsResource(AsyncAPIResource):
         extra_config: ParseExtraFunctionConfigParam | Omit = omit,
         parse_config: ParseConfigParam | Omit = omit,
         render_config: RenderConfigInputParam | Omit = omit,
-        evaluation_version: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -3897,7 +3874,6 @@ class AsyncFunctionsResource(AsyncAPIResource):
                     "extra_config": extra_config,
                     "parse_config": parse_config,
                     "render_config": render_config,
-                    "evaluation_version": evaluation_version,
                 },
                 function_update_params.FunctionUpdateParams,
             ),
@@ -4132,7 +4108,6 @@ class AsyncFunctionsResource(AsyncAPIResource):
         function_name: str,
         confidence_levels: Iterable[int] | Omit = omit,
         confidence_method: Literal["wald", "wilson"] | Omit = omit,
-        evaluation_version: str | Omit = omit,
         function_version_num: int | Omit = omit,
         is_regression: bool | Omit = omit,
         margin_of_error: float | Omit = omit,
@@ -4178,8 +4153,6 @@ class AsyncFunctionsResource(AsyncAPIResource):
               - "wald": Normal approximation method (faster, standard)
               - "wilson": Wilson score interval (more robust for extreme rates)
 
-          evaluation_version: Deprecated. Accepted and ignored.
-
           function_version_num: Optional function version number to analyze. If not provided, uses the
               latest/current version of the function.
 
@@ -4208,7 +4181,6 @@ class AsyncFunctionsResource(AsyncAPIResource):
                     "function_name": function_name,
                     "confidence_levels": confidence_levels,
                     "confidence_method": confidence_method,
-                    "evaluation_version": evaluation_version,
                     "function_version_num": function_version_num,
                     "is_regression": is_regression,
                     "margin_of_error": margin_of_error,

@@ -580,9 +580,6 @@ class EvaluationFunction(BaseModel):
     by referencing a transformation to grade, not by processing a file input.
     """
 
-    evaluation_version: str = FieldInfo(alias="evaluationVersion")
-    """Label of the evaluator that grades this function's output. Always `0.2.0`."""
-
     function_id: str = FieldInfo(alias="functionID")
     """Unique identifier of function."""
 

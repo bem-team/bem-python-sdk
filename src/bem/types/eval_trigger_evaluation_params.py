@@ -22,6 +22,3 @@ class EvalTriggerEvaluationParams(TypedDict, total=False):
 
     It must name a function of type `evaluation`.
     """
-
-    evaluation_version: Annotated[str, PropertyInfo(alias="evaluationVersion")]
-    """Deprecated. Accepted and ignored."""

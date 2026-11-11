@@ -35,7 +35,6 @@ class TestEval:
                 "name": "name",
                 "version_num": 0,
             },
-            evaluation_version="0.2.0",
         )
         assert_matches_type(EvalTriggerEvaluationResponse, eval, path=["response"])
 
@@ -89,7 +88,6 @@ class TestAsyncEval:
                 "name": "name",
                 "version_num": 0,
             },
-            evaluation_version="0.2.0",
         )
         assert_matches_type(EvalTriggerEvaluationResponse, eval, path=["response"])
 

@@ -90,7 +90,6 @@ class ResultsResource(SyncAPIResource):
     def retrieve_results(
         self,
         *,
-        evaluation_version: str | Omit = omit,
         event_ids: str | Omit = omit,
         transformation_ids: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -112,8 +111,6 @@ class ResultsResource(SyncAPIResource):
         all keyed by event KSUID regardless of which input form was used.
 
         Args:
-          evaluation_version: Deprecated. Accepted and ignored.
-
           event_ids: Comma-separated list of event KSUIDs to fetch results for. Between 1 and 100 IDs
               per request. Mutually exclusive with `transformationIDs`.
 
@@ -138,7 +135,6 @@ class ResultsResource(SyncAPIResource):
                 timeout=timeout,
                 query=maybe_transform(
                     {
-                        "evaluation_version": evaluation_version,
                         "event_ids": event_ids,
                         "transformation_ids": transformation_ids,
                     },
@@ -218,7 +214,6 @@ class AsyncResultsResource(AsyncAPIResource):
     async def retrieve_results(
         self,
         *,
-        evaluation_version: str | Omit = omit,
         event_ids: str | Omit = omit,
         transformation_ids: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -240,8 +235,6 @@ class AsyncResultsResource(AsyncAPIResource):
         all keyed by event KSUID regardless of which input form was used.
 
         Args:
-          evaluation_version: Deprecated. Accepted and ignored.
-
           event_ids: Comma-separated list of event KSUIDs to fetch results for. Between 1 and 100 IDs
               per request. Mutually exclusive with `transformationIDs`.
 
@@ -266,7 +259,6 @@ class AsyncResultsResource(AsyncAPIResource):
                 timeout=timeout,
                 query=await async_maybe_transform(
                     {
-                        "evaluation_version": evaluation_version,
                         "event_ids": event_ids,
                         "transformation_ids": transformation_ids,
                     },

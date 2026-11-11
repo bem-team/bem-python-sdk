@@ -565,7 +565,6 @@ class TestFunctions:
             function_name="functionName",
             type="evaluation",
             display_name="displayName",
-            evaluation_version="evaluationVersion",
             tags=["string"],
         )
         assert_matches_type(FunctionResponse, function, path=["response"])
@@ -1274,7 +1273,6 @@ class TestFunctions:
             path_function_name="functionName",
             type="evaluation",
             display_name="displayName",
-            evaluation_version="evaluationVersion",
             function_name="functionName",
             tags=["string"],
         )
@@ -1468,7 +1466,6 @@ class TestFunctions:
             function_name="invoice-extractor",
             confidence_levels=[0],
             confidence_method="wald",
-            evaluation_version="evaluationVersion",
             function_version_num=2,
             is_regression=True,
             margin_of_error=0.05,
@@ -2099,7 +2096,6 @@ class TestAsyncFunctions:
             function_name="functionName",
             type="evaluation",
             display_name="displayName",
-            evaluation_version="evaluationVersion",
             tags=["string"],
         )
         assert_matches_type(FunctionResponse, function, path=["response"])
@@ -2808,7 +2804,6 @@ class TestAsyncFunctions:
             path_function_name="functionName",
             type="evaluation",
             display_name="displayName",
-            evaluation_version="evaluationVersion",
             function_name="functionName",
             tags=["string"],
         )
@@ -3002,7 +2997,6 @@ class TestAsyncFunctions:
             function_name="invoice-extractor",
             confidence_levels=[0],
             confidence_method="wald",
-            evaluation_version="evaluationVersion",
             function_version_num=2,
             is_regression=True,
             margin_of_error=0.05,

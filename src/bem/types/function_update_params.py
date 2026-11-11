@@ -352,9 +352,6 @@ class UpsertEvaluationFunction(TypedDict, total=False):
     Human-readable name to help you identify the function.
     """
 
-    evaluation_version: Annotated[str, PropertyInfo(alias="evaluationVersion")]
-    """Deprecated. Accepted and ignored."""
-
     function_name: Annotated[str, PropertyInfo(alias="functionName")]
     """Name of function. Must be UNIQUE on a per-environment basis."""
 

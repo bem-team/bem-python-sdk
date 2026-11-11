@@ -27,7 +27,6 @@ class TestResults:
     @parametrize
     def test_method_retrieve_results_with_all_params(self, client: Bem) -> None:
         result = client.eval.results.retrieve_results(
-            evaluation_version="evaluationVersion",
             event_ids="eventIDs",
             transformation_ids="transformationIDs",
         )
@@ -71,7 +70,6 @@ class TestAsyncResults:
     @parametrize
     async def test_method_retrieve_results_with_all_params(self, async_client: AsyncBem) -> None:
         result = await async_client.eval.results.retrieve_results(
-            evaluation_version="evaluationVersion",
             event_ids="eventIDs",
             transformation_ids="transformationIDs",
         )

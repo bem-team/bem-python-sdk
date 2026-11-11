@@ -367,9 +367,6 @@ class EvaluationFunction(TypedDict, total=False):
     Human-readable name to help you identify the function.
     """
 
-    evaluation_version: Annotated[str, PropertyInfo(alias="evaluationVersion")]
-    """Deprecated. Accepted and ignored."""
-
     tags: SequenceNotStr[str]
     """Array of tags to categorize and organize functions."""
 

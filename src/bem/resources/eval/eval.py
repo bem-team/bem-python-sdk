@@ -207,7 +207,6 @@ class EvalResource(SyncAPIResource):
         *,
         transformation_ids: SequenceNotStr[str],
         evaluation_function_version: FunctionVersionIdentifierParam | Omit = omit,
-        evaluation_version: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -233,8 +232,6 @@ class EvalResource(SyncAPIResource):
           evaluation_function_version: Optional reference to a versioned Evaluation function. It must name a function
               of type `evaluation`.
 
-          evaluation_version: Deprecated. Accepted and ignored.
-
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -249,7 +246,6 @@ class EvalResource(SyncAPIResource):
                 {
                     "transformation_ids": transformation_ids,
                     "evaluation_function_version": evaluation_function_version,
-                    "evaluation_version": evaluation_version,
                 },
                 eval_trigger_evaluation_params.EvalTriggerEvaluationParams,
             ),
@@ -429,7 +425,6 @@ class AsyncEvalResource(AsyncAPIResource):
         *,
         transformation_ids: SequenceNotStr[str],
         evaluation_function_version: FunctionVersionIdentifierParam | Omit = omit,
-        evaluation_version: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -455,8 +450,6 @@ class AsyncEvalResource(AsyncAPIResource):
           evaluation_function_version: Optional reference to a versioned Evaluation function. It must name a function
               of type `evaluation`.
 
-          evaluation_version: Deprecated. Accepted and ignored.
-
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -471,7 +464,6 @@ class AsyncEvalResource(AsyncAPIResource):
                 {
                     "transformation_ids": transformation_ids,
                     "evaluation_function_version": evaluation_function_version,
-                    "evaluation_version": evaluation_version,
                 },
                 eval_trigger_evaluation_params.EvalTriggerEvaluationParams,
             ),

@@ -28,9 +28,6 @@ class FunctionEstimateReviewRequirementsParams(TypedDict, total=False):
     - "wilson": Wilson score interval (more robust for extreme rates)
     """
 
-    evaluation_version: Annotated[str, PropertyInfo(alias="evaluationVersion")]
-    """Deprecated. Accepted and ignored."""
-
     function_version_num: Annotated[int, PropertyInfo(alias="functionVersionNum")]
     """Optional function version number to analyze.
 
