@@ -475,6 +475,7 @@ class WorkflowsResource(SyncAPIResource):
         wait: bool | Omit = omit,
         bucket: str | Omit = omit,
         call_reference_id: str | Omit = omit,
+        memory: workflow_call_params.Memory | Omit = omit,
         metadata: object | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -582,6 +583,10 @@ class WorkflowsResource(SyncAPIResource):
 
           call_reference_id: Your reference ID for tracking this call.
 
+          memory: Structured Memory input: the selectors the workflow's Read Memory node reads
+              (`read`) and the entry its Write Memory node saves (`write`). Required when the
+              workflow has either node, and refused when it has neither.
+
           metadata: Arbitrary JSON object attached to this call. Stored on the call record and
               injected into `transformedContent` under the reserved `_metadata` key (alongside
               `referenceID`). Must be a JSON object. Maximum size: 4 KB.
@@ -603,6 +608,7 @@ class WorkflowsResource(SyncAPIResource):
                     "input": input,
                     "bucket": bucket,
                     "call_reference_id": call_reference_id,
+                    "memory": memory,
                     "metadata": metadata,
                 },
                 workflow_call_params.WorkflowCallParams,
@@ -1117,6 +1123,7 @@ class AsyncWorkflowsResource(AsyncAPIResource):
         wait: bool | Omit = omit,
         bucket: str | Omit = omit,
         call_reference_id: str | Omit = omit,
+        memory: workflow_call_params.Memory | Omit = omit,
         metadata: object | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -1224,6 +1231,10 @@ class AsyncWorkflowsResource(AsyncAPIResource):
 
           call_reference_id: Your reference ID for tracking this call.
 
+          memory: Structured Memory input: the selectors the workflow's Read Memory node reads
+              (`read`) and the entry its Write Memory node saves (`write`). Required when the
+              workflow has either node, and refused when it has neither.
+
           metadata: Arbitrary JSON object attached to this call. Stored on the call record and
               injected into `transformedContent` under the reserved `_metadata` key (alongside
               `referenceID`). Must be a JSON object. Maximum size: 4 KB.
@@ -1245,6 +1256,7 @@ class AsyncWorkflowsResource(AsyncAPIResource):
                     "input": input,
                     "bucket": bucket,
                     "call_reference_id": call_reference_id,
+                    "memory": memory,
                     "metadata": metadata,
                 },
                 workflow_call_params.WorkflowCallParams,

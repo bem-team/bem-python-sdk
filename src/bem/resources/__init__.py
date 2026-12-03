@@ -145,6 +145,14 @@ from .knowledge_graph import (
     KnowledgeGraphResourceWithStreamingResponse,
     AsyncKnowledgeGraphResourceWithStreamingResponse,
 )
+from .structured_memory import (
+    StructuredMemoryResource,
+    AsyncStructuredMemoryResource,
+    StructuredMemoryResourceWithRawResponse,
+    AsyncStructuredMemoryResourceWithRawResponse,
+    StructuredMemoryResourceWithStreamingResponse,
+    AsyncStructuredMemoryResourceWithStreamingResponse,
+)
 
 __all__ = [
     "FunctionsResource",
@@ -257,4 +265,10 @@ __all__ = [
     "AsyncKnowledgeGraphResourceWithRawResponse",
     "KnowledgeGraphResourceWithStreamingResponse",
     "AsyncKnowledgeGraphResourceWithStreamingResponse",
+    "StructuredMemoryResource",
+    "AsyncStructuredMemoryResource",
+    "StructuredMemoryResourceWithRawResponse",
+    "AsyncStructuredMemoryResourceWithRawResponse",
+    "StructuredMemoryResourceWithStreamingResponse",
+    "AsyncStructuredMemoryResourceWithStreamingResponse",
 ]

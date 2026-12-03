@@ -90,6 +90,7 @@ class SubscriptionsResource(SyncAPIResource):
             "payload_shaping",
             "enrich",
             "collection_processing",
+            "write_memory",
         ],
         collection_id: str | Omit = omit,
         collection_name: str | Omit = omit,
@@ -113,7 +114,8 @@ class SubscriptionsResource(SyncAPIResource):
         Args:
           name: Name of subscription.
 
-          type: Type of subscription.
+          type: Type of subscription. A `write_memory` subscription must target a Write Memory
+              function, and it receives that function's `write_memory` events.
 
           collection_id: Unique identifier of collection this subscription listens to (alternative to
               collectionName).
@@ -224,6 +226,7 @@ class SubscriptionsResource(SyncAPIResource):
             "payload_shaping",
             "enrich",
             "collection_processing",
+            "write_memory",
         ]
         | Omit = omit,
         webhook_url: str | Omit = omit,
@@ -252,7 +255,8 @@ class SubscriptionsResource(SyncAPIResource):
 
           s3_file_path: S3 file path for syncing output data to AWS S3.
 
-          type: Type of subscription.
+          type: Type of subscription. A `write_memory` subscription must target a Write Memory
+              function, and it receives that function's `write_memory` events.
 
           webhook_url: URL bem will send webhook requests to.
 
@@ -452,6 +456,7 @@ class AsyncSubscriptionsResource(AsyncAPIResource):
             "payload_shaping",
             "enrich",
             "collection_processing",
+            "write_memory",
         ],
         collection_id: str | Omit = omit,
         collection_name: str | Omit = omit,
@@ -475,7 +480,8 @@ class AsyncSubscriptionsResource(AsyncAPIResource):
         Args:
           name: Name of subscription.
 
-          type: Type of subscription.
+          type: Type of subscription. A `write_memory` subscription must target a Write Memory
+              function, and it receives that function's `write_memory` events.
 
           collection_id: Unique identifier of collection this subscription listens to (alternative to
               collectionName).
@@ -586,6 +592,7 @@ class AsyncSubscriptionsResource(AsyncAPIResource):
             "payload_shaping",
             "enrich",
             "collection_processing",
+            "write_memory",
         ]
         | Omit = omit,
         webhook_url: str | Omit = omit,
@@ -614,7 +621,8 @@ class AsyncSubscriptionsResource(AsyncAPIResource):
 
           s3_file_path: S3 file path for syncing output data to AWS S3.
 
-          type: Type of subscription.
+          type: Type of subscription. A `write_memory` subscription must target a Write Memory
+              function, and it receives that function's `write_memory` events.
 
           webhook_url: URL bem will send webhook requests to.
 

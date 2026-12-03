@@ -26,9 +26,14 @@ class SubscriptionCreateParams(TypedDict, total=False):
             "payload_shaping",
             "enrich",
             "collection_processing",
+            "write_memory",
         ]
     ]
-    """Type of subscription."""
+    """Type of subscription.
+
+    A `write_memory` subscription must target a Write Memory function, and it
+    receives that function's `write_memory` events.
+    """
 
     collection_id: Annotated[str, PropertyInfo(alias="collectionID")]
     """

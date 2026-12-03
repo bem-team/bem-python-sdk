@@ -11,6 +11,7 @@ from .parse_config_param import ParseConfigParam
 from .enrich_config_param import EnrichConfigParam
 from .send_destination_type import SendDestinationType
 from .render_config_input_param import RenderConfigInputParam
+from .write_memory_config_param import WriteMemoryConfigParam
 from .classification_list_item_param import ClassificationListItemParam
 from .parse_extra_function_config_param import ParseExtraFunctionConfigParam
 from .split_function_semantic_page_item_class_param import SplitFunctionSemanticPageItemClassParam
@@ -29,6 +30,8 @@ __all__ = [
     "ParseFunction",
     "RenderFunction",
     "EvaluationFunction",
+    "ReadMemoryFunction",
+    "WriteMemoryFunction",
 ]
 
 
@@ -371,6 +374,51 @@ class EvaluationFunction(TypedDict, total=False):
     """Array of tags to categorize and organize functions."""
 
 
+class ReadMemoryFunction(TypedDict, total=False):
+    """A function that reads Structured Memory into a workflow.
+
+    It has no configuration.
+    """
+
+    function_name: Required[Annotated[str, PropertyInfo(alias="functionName")]]
+    """Name of function. Must be UNIQUE on a per-environment basis."""
+
+    type: Required[Literal["read_memory"]]
+
+    display_name: Annotated[str, PropertyInfo(alias="displayName")]
+    """Display name of function.
+
+    Human-readable name to help you identify the function.
+    """
+
+    tags: SequenceNotStr[str]
+    """Array of tags to categorize and organize functions."""
+
+
+class WriteMemoryFunction(TypedDict, total=False):
+    """A function that saves an Extract output as a Structured Memory entry."""
+
+    function_name: Required[Annotated[str, PropertyInfo(alias="functionName")]]
+    """Name of function. Must be UNIQUE on a per-environment basis."""
+
+    type: Required[Literal["write_memory"]]
+
+    write_memory_config: Required[Annotated[WriteMemoryConfigParam, PropertyInfo(alias="writeMemoryConfig")]]
+    """The kind and kind version the function saves entries under.
+
+    Required at create time.
+    """
+
+    display_name: Annotated[str, PropertyInfo(alias="displayName")]
+    """Display name of function.
+
+    Human-readable name to help you identify the function.
+    """
+
+    tags: SequenceNotStr[str]
+    """Array of tags to categorize and organize functions."""
+
+
 CreateFunctionParam: TypeAlias = Union[
     ExtractFunction,
     ClassifyFunction,
@@ -382,4 +430,6 @@ CreateFunctionParam: TypeAlias = Union[
     ParseFunction,
     RenderFunction,
     EvaluationFunction,
+    ReadMemoryFunction,
+    WriteMemoryFunction,
 ]

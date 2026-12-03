@@ -13,6 +13,7 @@ from .extract_webhook_event import ExtractWebhookEvent
 from .classify_webhook_event import ClassifyWebhookEvent
 from .evaluation_webhook_event import EvaluationWebhookEvent
 from .split_item_webhook_event import SplitItemWebhookEvent
+from .write_memory_webhook_event import WriteMemoryWebhookEvent
 from .payload_shaping_webhook_event import PayloadShapingWebhookEvent
 from .split_collection_webhook_event import SplitCollectionWebhookEvent
 from .collection_processing_webhook_event import CollectionProcessingWebhookEvent
@@ -30,6 +31,7 @@ UnwrapWebhookEvent: TypeAlias = Annotated[
         EnrichWebhookEvent,
         PayloadShapingWebhookEvent,
         SendWebhookEvent,
+        WriteMemoryWebhookEvent,
         EvaluationWebhookEvent,
         CollectionProcessingWebhookEvent,
         ErrorEvent,

@@ -5,11 +5,12 @@ from __future__ import annotations
 from typing import Iterable
 from typing_extensions import Required, Annotated, TypedDict
 
+from .._types import SequenceNotStr
 from .._utils import PropertyInfo
 from .input_type import InputType
 from .eval.file_input_param import FileInputParam
 
-__all__ = ["WorkflowCallParams", "Input", "InputBatchFiles", "InputBatchFilesInput"]
+__all__ = ["WorkflowCallParams", "Input", "InputBatchFiles", "InputBatchFilesInput", "Memory"]
 
 
 class WorkflowCallParams(TypedDict, total=False):
@@ -39,6 +40,13 @@ class WorkflowCallParams(TypedDict, total=False):
 
     call_reference_id: Annotated[str, PropertyInfo(alias="callReferenceID")]
     """Your reference ID for tracking this call."""
+
+    memory: Memory
+    """
+    Structured Memory input: the selectors the workflow's Read Memory node reads
+    (`read`) and the entry its Write Memory node saves (`write`). Required when the
+    workflow has either node, and refused when it has neither.
+    """
 
     metadata: object
     """Arbitrary JSON object attached to this call.
@@ -104,4 +112,30 @@ class Input(TypedDict, total=False):
     When using the Bem CLI, use `@path/to/file` in the `inputContent` field to
     automatically read and base64-encode the file:
     `--input.single-file '{"inputContent": "@file.pdf", "inputType": "pdf"}' --wait`
+    """
+
+
+class Memory(TypedDict, total=False):
+    """
+    Structured Memory input: the selectors the workflow's Read Memory node
+    reads (`read`) and the entry its Write Memory node saves (`write`).
+    Required when the workflow has either node, and refused when it has
+    neither.
+    """
+
+    read: SequenceNotStr[str]
+    """1 to 10 selectors.
+
+    Together they must resolve to at most 20 entries, or the call returns `400` with
+    `MEMORY_READ_LIMIT_EXCEEDED`. Every bucket and kind they name must exist.
+
+    A call with a Read Memory node refuses video and `xlsx` input. When a selected
+    entry holds a file, the call input must be one PDF or one image.
+    """
+
+    write: str
+    """The one entry the call's Write Memory node saves.
+
+    The bucket must exist when the call is made. The save fails if a live entry of
+    the function's kind already has the key in the bucket.
     """

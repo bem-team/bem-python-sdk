@@ -8,6 +8,7 @@ from pydantic import Field as FieldInfo
 
 from .._models import BaseModel
 from .function_type import FunctionType
+from .call_read_capture import CallReadCapture
 
 __all__ = [
     "CallRetrieveTraceResponse",
@@ -119,6 +120,12 @@ class Trace(BaseModel):
 
     function_calls: List[TraceFunctionCall] = FieldInfo(alias="functionCalls")
     """All function calls executed within this call."""
+
+    read_capture: Optional[CallReadCapture] = FieldInfo(alias="readCapture", default=None)
+    """What the call read from Structured Memory.
+
+    Present only for a call of a workflow with a Read Memory node.
+    """
 
 
 class CallRetrieveTraceResponse(BaseModel):

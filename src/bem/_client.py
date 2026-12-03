@@ -55,6 +55,7 @@ if TYPE_CHECKING:
         subscriptions,
         webhook_secret,
         knowledge_graph,
+        structured_memory,
     )
     from .resources.fs import FsResource, AsyncFsResource
     from .resources.calls import CallsResource, AsyncCallsResource
@@ -75,6 +76,7 @@ if TYPE_CHECKING:
     from .resources.functions.functions import FunctionsResource, AsyncFunctionsResource
     from .resources.workflows.workflows import WorkflowsResource, AsyncWorkflowsResource
     from .resources.collections.collections import CollectionsResource, AsyncCollectionsResource
+    from .resources.structured_memory.structured_memory import StructuredMemoryResource, AsyncStructuredMemoryResource
 
 __all__ = ["Timeout", "Transport", "ProxiesTypes", "RequestOptions", "Bem", "AsyncBem", "Client", "AsyncClient"]
 
@@ -312,6 +314,7 @@ class Bem(SyncAPIClient):
         | `enrich` | [Enrich event](/api/v3/webhooks/events/enrich) | `EnrichEvent` |
         | `payload_shaping` | [Payload shaping event](/api/v3/webhooks/events/payload-shaping) | `PayloadShapingEvent` |
         | `send` | [Send event](/api/v3/webhooks/events/send) | `SendEvent` |
+        | `write_memory` | [Write memory event](/api/v3/webhooks/events/write-memory) | `WriteMemoryEvent` |
         | `evaluation` | [Evaluation event](/api/v3/webhooks/events/evaluation) | `EvaluationEvent` |
         | `collection_processing` | [Collection processing event](/api/v3/webhooks/events/collection-processing) | `collectionProcessingEvent` |
         | `error` | [Error event](/api/v3/webhooks/events/error) | `ErrorEvent` |
@@ -601,6 +604,12 @@ class Bem(SyncAPIClient):
         from .resources.knowledge_graph import KnowledgeGraphResource
 
         return KnowledgeGraphResource(self)
+
+    @cached_property
+    def structured_memory(self) -> StructuredMemoryResource:
+        from .resources.structured_memory import StructuredMemoryResource
+
+        return StructuredMemoryResource(self)
 
     @cached_property
     def with_raw_response(self) -> BemWithRawResponse:
@@ -955,6 +964,7 @@ class AsyncBem(AsyncAPIClient):
         | `enrich` | [Enrich event](/api/v3/webhooks/events/enrich) | `EnrichEvent` |
         | `payload_shaping` | [Payload shaping event](/api/v3/webhooks/events/payload-shaping) | `PayloadShapingEvent` |
         | `send` | [Send event](/api/v3/webhooks/events/send) | `SendEvent` |
+        | `write_memory` | [Write memory event](/api/v3/webhooks/events/write-memory) | `WriteMemoryEvent` |
         | `evaluation` | [Evaluation event](/api/v3/webhooks/events/evaluation) | `EvaluationEvent` |
         | `collection_processing` | [Collection processing event](/api/v3/webhooks/events/collection-processing) | `collectionProcessingEvent` |
         | `error` | [Error event](/api/v3/webhooks/events/error) | `ErrorEvent` |
@@ -1246,6 +1256,12 @@ class AsyncBem(AsyncAPIClient):
         return AsyncKnowledgeGraphResource(self)
 
     @cached_property
+    def structured_memory(self) -> AsyncStructuredMemoryResource:
+        from .resources.structured_memory import AsyncStructuredMemoryResource
+
+        return AsyncStructuredMemoryResource(self)
+
+    @cached_property
     def with_raw_response(self) -> AsyncBemWithRawResponse:
         return AsyncBemWithRawResponse(self)
 
@@ -1534,6 +1550,7 @@ class BemWithRawResponse:
         | `enrich` | [Enrich event](/api/v3/webhooks/events/enrich) | `EnrichEvent` |
         | `payload_shaping` | [Payload shaping event](/api/v3/webhooks/events/payload-shaping) | `PayloadShapingEvent` |
         | `send` | [Send event](/api/v3/webhooks/events/send) | `SendEvent` |
+        | `write_memory` | [Write memory event](/api/v3/webhooks/events/write-memory) | `WriteMemoryEvent` |
         | `evaluation` | [Evaluation event](/api/v3/webhooks/events/evaluation) | `EvaluationEvent` |
         | `collection_processing` | [Collection processing event](/api/v3/webhooks/events/collection-processing) | `collectionProcessingEvent` |
         | `error` | [Error event](/api/v3/webhooks/events/error) | `ErrorEvent` |
@@ -1824,6 +1841,12 @@ class BemWithRawResponse:
 
         return KnowledgeGraphResourceWithRawResponse(self._client.knowledge_graph)
 
+    @cached_property
+    def structured_memory(self) -> structured_memory.StructuredMemoryResourceWithRawResponse:
+        from .resources.structured_memory import StructuredMemoryResourceWithRawResponse
+
+        return StructuredMemoryResourceWithRawResponse(self._client.structured_memory)
+
 
 class AsyncBemWithRawResponse:
     _client: AsyncBem
@@ -1994,6 +2017,7 @@ class AsyncBemWithRawResponse:
         | `enrich` | [Enrich event](/api/v3/webhooks/events/enrich) | `EnrichEvent` |
         | `payload_shaping` | [Payload shaping event](/api/v3/webhooks/events/payload-shaping) | `PayloadShapingEvent` |
         | `send` | [Send event](/api/v3/webhooks/events/send) | `SendEvent` |
+        | `write_memory` | [Write memory event](/api/v3/webhooks/events/write-memory) | `WriteMemoryEvent` |
         | `evaluation` | [Evaluation event](/api/v3/webhooks/events/evaluation) | `EvaluationEvent` |
         | `collection_processing` | [Collection processing event](/api/v3/webhooks/events/collection-processing) | `collectionProcessingEvent` |
         | `error` | [Error event](/api/v3/webhooks/events/error) | `ErrorEvent` |
@@ -2284,6 +2308,12 @@ class AsyncBemWithRawResponse:
 
         return AsyncKnowledgeGraphResourceWithRawResponse(self._client.knowledge_graph)
 
+    @cached_property
+    def structured_memory(self) -> structured_memory.AsyncStructuredMemoryResourceWithRawResponse:
+        from .resources.structured_memory import AsyncStructuredMemoryResourceWithRawResponse
+
+        return AsyncStructuredMemoryResourceWithRawResponse(self._client.structured_memory)
+
 
 class BemWithStreamedResponse:
     _client: Bem
@@ -2454,6 +2484,7 @@ class BemWithStreamedResponse:
         | `enrich` | [Enrich event](/api/v3/webhooks/events/enrich) | `EnrichEvent` |
         | `payload_shaping` | [Payload shaping event](/api/v3/webhooks/events/payload-shaping) | `PayloadShapingEvent` |
         | `send` | [Send event](/api/v3/webhooks/events/send) | `SendEvent` |
+        | `write_memory` | [Write memory event](/api/v3/webhooks/events/write-memory) | `WriteMemoryEvent` |
         | `evaluation` | [Evaluation event](/api/v3/webhooks/events/evaluation) | `EvaluationEvent` |
         | `collection_processing` | [Collection processing event](/api/v3/webhooks/events/collection-processing) | `collectionProcessingEvent` |
         | `error` | [Error event](/api/v3/webhooks/events/error) | `ErrorEvent` |
@@ -2744,6 +2775,12 @@ class BemWithStreamedResponse:
 
         return KnowledgeGraphResourceWithStreamingResponse(self._client.knowledge_graph)
 
+    @cached_property
+    def structured_memory(self) -> structured_memory.StructuredMemoryResourceWithStreamingResponse:
+        from .resources.structured_memory import StructuredMemoryResourceWithStreamingResponse
+
+        return StructuredMemoryResourceWithStreamingResponse(self._client.structured_memory)
+
 
 class AsyncBemWithStreamedResponse:
     _client: AsyncBem
@@ -2914,6 +2951,7 @@ class AsyncBemWithStreamedResponse:
         | `enrich` | [Enrich event](/api/v3/webhooks/events/enrich) | `EnrichEvent` |
         | `payload_shaping` | [Payload shaping event](/api/v3/webhooks/events/payload-shaping) | `PayloadShapingEvent` |
         | `send` | [Send event](/api/v3/webhooks/events/send) | `SendEvent` |
+        | `write_memory` | [Write memory event](/api/v3/webhooks/events/write-memory) | `WriteMemoryEvent` |
         | `evaluation` | [Evaluation event](/api/v3/webhooks/events/evaluation) | `EvaluationEvent` |
         | `collection_processing` | [Collection processing event](/api/v3/webhooks/events/collection-processing) | `collectionProcessingEvent` |
         | `error` | [Error event](/api/v3/webhooks/events/error) | `ErrorEvent` |
@@ -3203,6 +3241,12 @@ class AsyncBemWithStreamedResponse:
         from .resources.knowledge_graph import AsyncKnowledgeGraphResourceWithStreamingResponse
 
         return AsyncKnowledgeGraphResourceWithStreamingResponse(self._client.knowledge_graph)
+
+    @cached_property
+    def structured_memory(self) -> structured_memory.AsyncStructuredMemoryResourceWithStreamingResponse:
+        from .resources.structured_memory import AsyncStructuredMemoryResourceWithStreamingResponse
+
+        return AsyncStructuredMemoryResourceWithStreamingResponse(self._client.structured_memory)
 
 
 Client = Bem

@@ -40,8 +40,13 @@ class SubscriptionUpdateParams(TypedDict, total=False):
         "payload_shaping",
         "enrich",
         "collection_processing",
+        "write_memory",
     ]
-    """Type of subscription."""
+    """Type of subscription.
+
+    A `write_memory` subscription must target a Write Memory function, and it
+    receives that function's `write_memory` events.
+    """
 
     webhook_url: Annotated[str, PropertyInfo(alias="webhookURL")]
     """URL bem will send webhook requests to."""

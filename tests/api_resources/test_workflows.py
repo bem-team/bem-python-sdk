@@ -354,6 +354,10 @@ class TestWorkflows:
             wait=True,
             bucket="bucket",
             call_reference_id="callReferenceID",
+            memory={
+                "read": ["string"],
+                "write": "write",
+            },
             metadata={},
         )
         assert_matches_type(CallGetResponse, workflow, path=["response"])
@@ -780,6 +784,10 @@ class TestAsyncWorkflows:
             wait=True,
             bucket="bucket",
             call_reference_id="callReferenceID",
+            memory={
+                "read": ["string"],
+                "write": "write",
+            },
             metadata={},
         )
         assert_matches_type(CallGetResponse, workflow, path=["response"])

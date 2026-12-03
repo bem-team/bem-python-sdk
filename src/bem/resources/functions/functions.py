@@ -60,6 +60,7 @@ from ...types.parse_config_param import ParseConfigParam
 from ...types.enrich_config_param import EnrichConfigParam
 from ...types.send_destination_type import SendDestinationType
 from ...types.render_config_input_param import RenderConfigInputParam
+from ...types.write_memory_config_param import WriteMemoryConfigParam
 from ...types.function_get_metrics_response import FunctionGetMetricsResponse
 from ...types.classification_list_item_param import ClassificationListItemParam
 from ...types.function_compare_metrics_response import FunctionCompareMetricsResponse
@@ -859,7 +860,125 @@ class FunctionsResource(SyncAPIResource):
         """
         ...
 
-    @required_args(["function_name", "type"], ["function_name", "render_config", "type"])
+    @overload
+    def create(
+        self,
+        *,
+        function_name: str,
+        type: Literal["read_memory"],
+        display_name: str | Omit = omit,
+        tags: SequenceNotStr[str] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> FunctionResponse:
+        """
+        **Create a function.**
+
+        The function `type` determines which configuration fields are required — see the
+        `CreateFunctionV3` discriminated union and
+        [Function types overview](/guide/function-types/overview) for the per-type
+        contract.
+
+        The response contains both `functionID` and `functionName`. Either is a stable
+        handle you can use elsewhere; most workflows reference functions by
+        `functionName` because it's human-readable.
+
+        ## Naming rules
+
+        - `functionName` must be unique per environment.
+        - Allowed characters: letters, digits, hyphens, and underscores.
+        - Names cannot be reused after deletion within the same environment for at least
+          the retention window of the previous record.
+
+        The new function is created at `versionNum: 1`. Subsequent
+        `PATCH /v3/functions/{functionName}` calls produce new versions — the version-1
+        configuration remains immutable and addressable.
+
+        Args:
+          function_name: Name of function. Must be UNIQUE on a per-environment basis.
+
+          display_name: Display name of function. Human-readable name to help you identify the function.
+
+          tags: Array of tags to categorize and organize functions.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        ...
+
+    @overload
+    def create(
+        self,
+        *,
+        function_name: str,
+        type: Literal["write_memory"],
+        write_memory_config: WriteMemoryConfigParam,
+        display_name: str | Omit = omit,
+        tags: SequenceNotStr[str] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> FunctionResponse:
+        """
+        **Create a function.**
+
+        The function `type` determines which configuration fields are required — see the
+        `CreateFunctionV3` discriminated union and
+        [Function types overview](/guide/function-types/overview) for the per-type
+        contract.
+
+        The response contains both `functionID` and `functionName`. Either is a stable
+        handle you can use elsewhere; most workflows reference functions by
+        `functionName` because it's human-readable.
+
+        ## Naming rules
+
+        - `functionName` must be unique per environment.
+        - Allowed characters: letters, digits, hyphens, and underscores.
+        - Names cannot be reused after deletion within the same environment for at least
+          the retention window of the previous record.
+
+        The new function is created at `versionNum: 1`. Subsequent
+        `PATCH /v3/functions/{functionName}` calls produce new versions — the version-1
+        configuration remains immutable and addressable.
+
+        Args:
+          function_name: Name of function. Must be UNIQUE on a per-environment basis.
+
+          write_memory_config: The kind and kind version the function saves entries under. Required at create
+              time.
+
+          display_name: Display name of function. Human-readable name to help you identify the function.
+
+          tags: Array of tags to categorize and organize functions.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        ...
+
+    @required_args(
+        ["function_name", "type"],
+        ["function_name", "render_config", "type"],
+        ["function_name", "type", "write_memory_config"],
+    )
     def create(
         self,
         *,
@@ -873,7 +992,9 @@ class FunctionsResource(SyncAPIResource):
         | Literal["enrich"]
         | Literal["parse"]
         | Literal["render"]
-        | Literal["evaluation"],
+        | Literal["evaluation"]
+        | Literal["read_memory"]
+        | Literal["write_memory"],
         display_name: str | Omit = omit,
         enable_bounding_boxes: bool | Omit = omit,
         output_schema: object | Omit = omit,
@@ -899,6 +1020,7 @@ class FunctionsResource(SyncAPIResource):
         extra_config: ParseExtraFunctionConfigParam | Omit = omit,
         parse_config: ParseConfigParam | Omit = omit,
         render_config: RenderConfigInputParam | Omit = omit,
+        write_memory_config: WriteMemoryConfigParam | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -937,6 +1059,7 @@ class FunctionsResource(SyncAPIResource):
                     "extra_config": extra_config,
                     "parse_config": parse_config,
                     "render_config": render_config,
+                    "write_memory_config": write_memory_config,
                 },
                 function_create_params.FunctionCreateParams,
             ),
@@ -1677,6 +1800,122 @@ class FunctionsResource(SyncAPIResource):
         """
         ...
 
+    @overload
+    def update(
+        self,
+        path_function_name: str,
+        *,
+        type: Literal["read_memory"],
+        display_name: str | Omit = omit,
+        function_name: str | Omit = omit,
+        tags: SequenceNotStr[str] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> FunctionResponse:
+        """**Update a function.
+
+        Updates create a new version.**
+
+        The previous version remains addressable and immutable. Workflow nodes that
+        pinned the function with a `versionNum` continue to use the pinned version;
+        nodes that reference the function by name with no version automatically pick up
+        the new version on their next call.
+
+        ## What you can change
+
+        Any field allowed by the function's type. Most commonly: `outputSchema` (for
+        `extract`/`join`), `classifications` (for `classify`), `displayName`, and
+        `tags`.
+
+        ## Versioning behaviour
+
+        - Each successful update increments `currentVersionNum` by 1.
+        - `displayName`, `tags`, and `functionName` updates also create a new version,
+          so the version history is a complete record of every change.
+        - To revert, fetch the previous version and re-submit its configuration as a new
+          update — versions themselves are immutable.
+
+        Args:
+          display_name: Display name of function. Human-readable name to help you identify the function.
+
+          function_name: Name of function. Must be UNIQUE on a per-environment basis.
+
+          tags: Array of tags to categorize and organize functions.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        ...
+
+    @overload
+    def update(
+        self,
+        path_function_name: str,
+        *,
+        type: Literal["write_memory"],
+        display_name: str | Omit = omit,
+        function_name: str | Omit = omit,
+        tags: SequenceNotStr[str] | Omit = omit,
+        write_memory_config: WriteMemoryConfigParam | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> FunctionResponse:
+        """**Update a function.
+
+        Updates create a new version.**
+
+        The previous version remains addressable and immutable. Workflow nodes that
+        pinned the function with a `versionNum` continue to use the pinned version;
+        nodes that reference the function by name with no version automatically pick up
+        the new version on their next call.
+
+        ## What you can change
+
+        Any field allowed by the function's type. Most commonly: `outputSchema` (for
+        `extract`/`join`), `classifications` (for `classify`), `displayName`, and
+        `tags`.
+
+        ## Versioning behaviour
+
+        - Each successful update increments `currentVersionNum` by 1.
+        - `displayName`, `tags`, and `functionName` updates also create a new version,
+          so the version history is a complete record of every change.
+        - To revert, fetch the previous version and re-submit its configuration as a new
+          update — versions themselves are immutable.
+
+        Args:
+          display_name: Display name of function. Human-readable name to help you identify the function.
+
+          function_name: Name of function. Must be UNIQUE on a per-environment basis.
+
+          tags: Array of tags to categorize and organize functions.
+
+          write_memory_config: The kind and kind version the function saves entries under. Omit it to keep the
+              current ones.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        ...
+
     @required_args(["type"])
     def update(
         self,
@@ -1691,7 +1930,9 @@ class FunctionsResource(SyncAPIResource):
         | Literal["enrich"]
         | Literal["parse"]
         | Literal["render"]
-        | Literal["evaluation"],
+        | Literal["evaluation"]
+        | Literal["read_memory"]
+        | Literal["write_memory"],
         display_name: str | Omit = omit,
         enable_bounding_boxes: bool | Omit = omit,
         function_name: str | Omit = omit,
@@ -1718,6 +1959,7 @@ class FunctionsResource(SyncAPIResource):
         extra_config: ParseExtraFunctionConfigParam | Omit = omit,
         parse_config: ParseConfigParam | Omit = omit,
         render_config: RenderConfigInputParam | Omit = omit,
+        write_memory_config: WriteMemoryConfigParam | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -1758,6 +2000,7 @@ class FunctionsResource(SyncAPIResource):
                     "extra_config": extra_config,
                     "parse_config": parse_config,
                     "render_config": render_config,
+                    "write_memory_config": write_memory_config,
                 },
                 function_update_params.FunctionUpdateParams,
             ),
@@ -2975,7 +3218,125 @@ class AsyncFunctionsResource(AsyncAPIResource):
         """
         ...
 
-    @required_args(["function_name", "type"], ["function_name", "render_config", "type"])
+    @overload
+    async def create(
+        self,
+        *,
+        function_name: str,
+        type: Literal["read_memory"],
+        display_name: str | Omit = omit,
+        tags: SequenceNotStr[str] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> FunctionResponse:
+        """
+        **Create a function.**
+
+        The function `type` determines which configuration fields are required — see the
+        `CreateFunctionV3` discriminated union and
+        [Function types overview](/guide/function-types/overview) for the per-type
+        contract.
+
+        The response contains both `functionID` and `functionName`. Either is a stable
+        handle you can use elsewhere; most workflows reference functions by
+        `functionName` because it's human-readable.
+
+        ## Naming rules
+
+        - `functionName` must be unique per environment.
+        - Allowed characters: letters, digits, hyphens, and underscores.
+        - Names cannot be reused after deletion within the same environment for at least
+          the retention window of the previous record.
+
+        The new function is created at `versionNum: 1`. Subsequent
+        `PATCH /v3/functions/{functionName}` calls produce new versions — the version-1
+        configuration remains immutable and addressable.
+
+        Args:
+          function_name: Name of function. Must be UNIQUE on a per-environment basis.
+
+          display_name: Display name of function. Human-readable name to help you identify the function.
+
+          tags: Array of tags to categorize and organize functions.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        ...
+
+    @overload
+    async def create(
+        self,
+        *,
+        function_name: str,
+        type: Literal["write_memory"],
+        write_memory_config: WriteMemoryConfigParam,
+        display_name: str | Omit = omit,
+        tags: SequenceNotStr[str] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> FunctionResponse:
+        """
+        **Create a function.**
+
+        The function `type` determines which configuration fields are required — see the
+        `CreateFunctionV3` discriminated union and
+        [Function types overview](/guide/function-types/overview) for the per-type
+        contract.
+
+        The response contains both `functionID` and `functionName`. Either is a stable
+        handle you can use elsewhere; most workflows reference functions by
+        `functionName` because it's human-readable.
+
+        ## Naming rules
+
+        - `functionName` must be unique per environment.
+        - Allowed characters: letters, digits, hyphens, and underscores.
+        - Names cannot be reused after deletion within the same environment for at least
+          the retention window of the previous record.
+
+        The new function is created at `versionNum: 1`. Subsequent
+        `PATCH /v3/functions/{functionName}` calls produce new versions — the version-1
+        configuration remains immutable and addressable.
+
+        Args:
+          function_name: Name of function. Must be UNIQUE on a per-environment basis.
+
+          write_memory_config: The kind and kind version the function saves entries under. Required at create
+              time.
+
+          display_name: Display name of function. Human-readable name to help you identify the function.
+
+          tags: Array of tags to categorize and organize functions.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        ...
+
+    @required_args(
+        ["function_name", "type"],
+        ["function_name", "render_config", "type"],
+        ["function_name", "type", "write_memory_config"],
+    )
     async def create(
         self,
         *,
@@ -2989,7 +3350,9 @@ class AsyncFunctionsResource(AsyncAPIResource):
         | Literal["enrich"]
         | Literal["parse"]
         | Literal["render"]
-        | Literal["evaluation"],
+        | Literal["evaluation"]
+        | Literal["read_memory"]
+        | Literal["write_memory"],
         display_name: str | Omit = omit,
         enable_bounding_boxes: bool | Omit = omit,
         output_schema: object | Omit = omit,
@@ -3015,6 +3378,7 @@ class AsyncFunctionsResource(AsyncAPIResource):
         extra_config: ParseExtraFunctionConfigParam | Omit = omit,
         parse_config: ParseConfigParam | Omit = omit,
         render_config: RenderConfigInputParam | Omit = omit,
+        write_memory_config: WriteMemoryConfigParam | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -3053,6 +3417,7 @@ class AsyncFunctionsResource(AsyncAPIResource):
                     "extra_config": extra_config,
                     "parse_config": parse_config,
                     "render_config": render_config,
+                    "write_memory_config": write_memory_config,
                 },
                 function_create_params.FunctionCreateParams,
             ),
@@ -3793,6 +4158,122 @@ class AsyncFunctionsResource(AsyncAPIResource):
         """
         ...
 
+    @overload
+    async def update(
+        self,
+        path_function_name: str,
+        *,
+        type: Literal["read_memory"],
+        display_name: str | Omit = omit,
+        function_name: str | Omit = omit,
+        tags: SequenceNotStr[str] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> FunctionResponse:
+        """**Update a function.
+
+        Updates create a new version.**
+
+        The previous version remains addressable and immutable. Workflow nodes that
+        pinned the function with a `versionNum` continue to use the pinned version;
+        nodes that reference the function by name with no version automatically pick up
+        the new version on their next call.
+
+        ## What you can change
+
+        Any field allowed by the function's type. Most commonly: `outputSchema` (for
+        `extract`/`join`), `classifications` (for `classify`), `displayName`, and
+        `tags`.
+
+        ## Versioning behaviour
+
+        - Each successful update increments `currentVersionNum` by 1.
+        - `displayName`, `tags`, and `functionName` updates also create a new version,
+          so the version history is a complete record of every change.
+        - To revert, fetch the previous version and re-submit its configuration as a new
+          update — versions themselves are immutable.
+
+        Args:
+          display_name: Display name of function. Human-readable name to help you identify the function.
+
+          function_name: Name of function. Must be UNIQUE on a per-environment basis.
+
+          tags: Array of tags to categorize and organize functions.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        ...
+
+    @overload
+    async def update(
+        self,
+        path_function_name: str,
+        *,
+        type: Literal["write_memory"],
+        display_name: str | Omit = omit,
+        function_name: str | Omit = omit,
+        tags: SequenceNotStr[str] | Omit = omit,
+        write_memory_config: WriteMemoryConfigParam | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> FunctionResponse:
+        """**Update a function.
+
+        Updates create a new version.**
+
+        The previous version remains addressable and immutable. Workflow nodes that
+        pinned the function with a `versionNum` continue to use the pinned version;
+        nodes that reference the function by name with no version automatically pick up
+        the new version on their next call.
+
+        ## What you can change
+
+        Any field allowed by the function's type. Most commonly: `outputSchema` (for
+        `extract`/`join`), `classifications` (for `classify`), `displayName`, and
+        `tags`.
+
+        ## Versioning behaviour
+
+        - Each successful update increments `currentVersionNum` by 1.
+        - `displayName`, `tags`, and `functionName` updates also create a new version,
+          so the version history is a complete record of every change.
+        - To revert, fetch the previous version and re-submit its configuration as a new
+          update — versions themselves are immutable.
+
+        Args:
+          display_name: Display name of function. Human-readable name to help you identify the function.
+
+          function_name: Name of function. Must be UNIQUE on a per-environment basis.
+
+          tags: Array of tags to categorize and organize functions.
+
+          write_memory_config: The kind and kind version the function saves entries under. Omit it to keep the
+              current ones.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        ...
+
     @required_args(["type"])
     async def update(
         self,
@@ -3807,7 +4288,9 @@ class AsyncFunctionsResource(AsyncAPIResource):
         | Literal["enrich"]
         | Literal["parse"]
         | Literal["render"]
-        | Literal["evaluation"],
+        | Literal["evaluation"]
+        | Literal["read_memory"]
+        | Literal["write_memory"],
         display_name: str | Omit = omit,
         enable_bounding_boxes: bool | Omit = omit,
         function_name: str | Omit = omit,
@@ -3834,6 +4317,7 @@ class AsyncFunctionsResource(AsyncAPIResource):
         extra_config: ParseExtraFunctionConfigParam | Omit = omit,
         parse_config: ParseConfigParam | Omit = omit,
         render_config: RenderConfigInputParam | Omit = omit,
+        write_memory_config: WriteMemoryConfigParam | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -3874,6 +4358,7 @@ class AsyncFunctionsResource(AsyncAPIResource):
                     "extra_config": extra_config,
                     "parse_config": parse_config,
                     "render_config": render_config,
+                    "write_memory_config": write_memory_config,
                 },
                 function_update_params.FunctionUpdateParams,
             ),

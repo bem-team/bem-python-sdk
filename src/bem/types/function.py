@@ -12,6 +12,7 @@ from .enrich_config import EnrichConfig
 from .render_config import RenderConfig
 from .function_audit import FunctionAudit
 from .workflow_usage_info import WorkflowUsageInfo
+from .write_memory_config import WriteMemoryConfig
 from .send_destination_type import SendDestinationType
 from .classification_list_item import ClassificationListItem
 from .parse_extra_function_config import ParseExtraFunctionConfig
@@ -33,6 +34,8 @@ __all__ = [
     "ParseFunction",
     "RenderFunction",
     "EvaluationFunction",
+    "ReadMemoryFunction",
+    "WriteMemoryFunction",
 ]
 
 
@@ -607,6 +610,92 @@ class EvaluationFunction(BaseModel):
     """List of workflows that use this function."""
 
 
+class ReadMemoryFunction(BaseModel):
+    """A function that reads Structured Memory into a workflow.
+
+    A Read Memory node
+    has no input of its own: its only connection is a context connection into an
+    Extract node, which receives the entries the call selects in `memory.read`.
+    A workflow has at most one Read Memory node.
+
+    A Read Memory function runs only inside a workflow; calling it directly
+    returns `400`.
+    """
+
+    function_id: str = FieldInfo(alias="functionID")
+    """Unique identifier of function."""
+
+    function_name: str = FieldInfo(alias="functionName")
+    """Name of function. Must be UNIQUE on a per-environment basis."""
+
+    type: Literal["read_memory"]
+
+    version_num: int = FieldInfo(alias="versionNum")
+    """Version number of function."""
+
+    audit: Optional[FunctionAudit] = None
+    """Audit trail information for the function."""
+
+    display_name: Optional[str] = FieldInfo(alias="displayName", default=None)
+    """Display name of function.
+
+    Human-readable name to help you identify the function.
+    """
+
+    tags: Optional[List[str]] = None
+    """Array of tags to categorize and organize functions."""
+
+    used_in_workflows: Optional[List[WorkflowUsageInfo]] = FieldInfo(alias="usedInWorkflows", default=None)
+    """List of workflows that use this function."""
+
+
+class WriteMemoryFunction(BaseModel):
+    """A function that saves an Extract output as a Structured Memory entry.
+
+    The
+    entry's attributes are the Extract output, and they must match the
+    configured kind version's schema. The call names the bucket and entry key in
+    `memory.write`; a call has one write destination. A Write Memory node follows
+    an Extract node, and only a Send node can follow it. No Write Memory node can
+    follow a Split node.
+
+    A successful save produces a `write_memory` event. A Write Memory function
+    runs only inside a workflow; calling it directly returns `400`.
+    """
+
+    function_id: str = FieldInfo(alias="functionID")
+    """Unique identifier of function."""
+
+    function_name: str = FieldInfo(alias="functionName")
+    """Name of function. Must be UNIQUE on a per-environment basis."""
+
+    type: Literal["write_memory"]
+
+    version_num: int = FieldInfo(alias="versionNum")
+    """Version number of function."""
+
+    audit: Optional[FunctionAudit] = None
+    """Audit trail information for the function."""
+
+    display_name: Optional[str] = FieldInfo(alias="displayName", default=None)
+    """Display name of function.
+
+    Human-readable name to help you identify the function.
+    """
+
+    tags: Optional[List[str]] = None
+    """Array of tags to categorize and organize functions."""
+
+    used_in_workflows: Optional[List[WorkflowUsageInfo]] = FieldInfo(alias="usedInWorkflows", default=None)
+    """List of workflows that use this function."""
+
+    write_memory_config: Optional[WriteMemoryConfig] = FieldInfo(alias="writeMemoryConfig", default=None)
+    """The kind and kind version the function saves entries under.
+
+    Omitted when bem cannot resolve the stored kind version.
+    """
+
+
 Function: TypeAlias = Annotated[
     Union[
         TransformFunction,
@@ -621,6 +710,8 @@ Function: TypeAlias = Annotated[
         ParseFunction,
         RenderFunction,
         EvaluationFunction,
+        ReadMemoryFunction,
+        WriteMemoryFunction,
     ],
     PropertyInfo(discriminator="type"),
 ]

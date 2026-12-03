@@ -27,6 +27,7 @@ from bem.types import (
     UpdateFunction,
     UserActionSummary,
     WorkflowUsageInfo,
+    WriteMemoryConfig,
     FunctionCompareMetricsResponse,
     FunctionEstimateReviewRequirementsResponse,
     FunctionGetMetricsResponse,
@@ -91,7 +92,7 @@ Methods:
 Types:
 
 ```python
-from bem.types import Call, CallGetResponse, CallRetrieveTraceResponse
+from bem.types import Call, CallGetResponse, CallReadCapture, CallRetrieveTraceResponse
 ```
 
 Methods:
@@ -246,6 +247,7 @@ from bem.types import (
     EnrichWebhookEvent,
     PayloadShapingWebhookEvent,
     SendWebhookEvent,
+    WriteMemoryWebhookEvent,
     EvaluationWebhookEvent,
     CollectionProcessingWebhookEvent,
     UnwrapWebhookEvent,
@@ -453,3 +455,67 @@ from bem.types import KnowledgeGraphRetrieveResponse
 Methods:
 
 - <code title="get /v3/knowledge-graph">client.knowledge_graph.<a href="./src/bem/resources/knowledge_graph.py">retrieve</a>(\*\*<a href="src/bem/types/knowledge_graph_retrieve_params.py">params</a>) -> <a href="./src/bem/types/knowledge_graph_retrieve_response.py">KnowledgeGraphRetrieveResponse</a></code>
+
+# StructuredMemory
+
+Types:
+
+```python
+from bem.types import MemoryEntryFile, MemoryEntryFileType, MemoryEntrySnapshot
+```
+
+## Buckets
+
+Types:
+
+```python
+from bem.types.structured_memory import MemoryBucket
+```
+
+Methods:
+
+- <code title="post /v3/structured-memory/buckets">client.structured_memory.buckets.<a href="./src/bem/resources/structured_memory/buckets.py">create</a>(\*\*<a href="src/bem/types/structured_memory/bucket_create_params.py">params</a>) -> <a href="./src/bem/types/structured_memory/memory_bucket.py">MemoryBucket</a></code>
+- <code title="get /v3/structured-memory/buckets/{bucketKey}">client.structured_memory.buckets.<a href="./src/bem/resources/structured_memory/buckets.py">retrieve</a>(bucket_key) -> <a href="./src/bem/types/structured_memory/memory_bucket.py">MemoryBucket</a></code>
+- <code title="get /v3/structured-memory/buckets">client.structured_memory.buckets.<a href="./src/bem/resources/structured_memory/buckets.py">list</a>(\*\*<a href="src/bem/types/structured_memory/bucket_list_params.py">params</a>) -> <a href="./src/bem/types/structured_memory/memory_bucket.py">SyncMemoryBucketsPage[MemoryBucket]</a></code>
+- <code title="delete /v3/structured-memory/buckets/{bucketKey}">client.structured_memory.buckets.<a href="./src/bem/resources/structured_memory/buckets.py">delete</a>(bucket_key) -> None</code>
+
+## Kinds
+
+Types:
+
+```python
+from bem.types.structured_memory import MemoryKind, MemoryKindFileRule
+```
+
+Methods:
+
+- <code title="post /v3/structured-memory/kinds">client.structured_memory.kinds.<a href="./src/bem/resources/structured_memory/kinds/kinds.py">create</a>(\*\*<a href="src/bem/types/structured_memory/kind_create_params.py">params</a>) -> <a href="./src/bem/types/structured_memory/memory_kind.py">MemoryKind</a></code>
+- <code title="get /v3/structured-memory/kinds">client.structured_memory.kinds.<a href="./src/bem/resources/structured_memory/kinds/kinds.py">list</a>(\*\*<a href="src/bem/types/structured_memory/kind_list_params.py">params</a>) -> <a href="./src/bem/types/structured_memory/memory_kind.py">SyncMemoryKindsPage[MemoryKind]</a></code>
+
+### Versions
+
+Types:
+
+```python
+from bem.types.structured_memory.kinds import MemoryKindVersion
+```
+
+Methods:
+
+- <code title="post /v3/structured-memory/kinds/{kindName}/versions">client.structured_memory.kinds.versions.<a href="./src/bem/resources/structured_memory/kinds/versions.py">create</a>(kind_name, \*\*<a href="src/bem/types/structured_memory/kinds/version_create_params.py">params</a>) -> <a href="./src/bem/types/structured_memory/kinds/memory_kind_version.py">MemoryKindVersion</a></code>
+- <code title="get /v3/structured-memory/kinds/{kindName}/versions/{versionNum}">client.structured_memory.kinds.versions.<a href="./src/bem/resources/structured_memory/kinds/versions.py">retrieve</a>(version_num, \*, kind_name) -> <a href="./src/bem/types/structured_memory/kinds/memory_kind_version.py">MemoryKindVersion</a></code>
+
+## Entries
+
+Types:
+
+```python
+from bem.types.structured_memory import MemoryEntry
+```
+
+Methods:
+
+- <code title="post /v3/structured-memory/buckets/{bucketKey}/entries">client.structured_memory.entries.<a href="./src/bem/resources/structured_memory/entries.py">create</a>(bucket_key, \*\*<a href="src/bem/types/structured_memory/entry_create_params.py">params</a>) -> <a href="./src/bem/types/structured_memory/memory_entry.py">MemoryEntry</a></code>
+- <code title="get /v3/structured-memory/buckets/{bucketKey}/kinds/{kindName}/entries/{entryKey}">client.structured_memory.entries.<a href="./src/bem/resources/structured_memory/entries.py">retrieve</a>(entry_key, \*, bucket_key, kind_name) -> <a href="./src/bem/types/structured_memory/memory_entry.py">MemoryEntry</a></code>
+- <code title="get /v3/structured-memory/buckets/{bucketKey}/kinds/{kindName}/entries">client.structured_memory.entries.<a href="./src/bem/resources/structured_memory/entries.py">list</a>(kind_name, \*, bucket_key, \*\*<a href="src/bem/types/structured_memory/entry_list_params.py">params</a>) -> <a href="./src/bem/types/structured_memory/memory_entry.py">SyncMemoryEntriesPage[MemoryEntry]</a></code>
+- <code title="delete /v3/structured-memory/buckets/{bucketKey}/kinds/{kindName}/entries/{entryKey}">client.structured_memory.entries.<a href="./src/bem/resources/structured_memory/entries.py">delete</a>(entry_key, \*, bucket_key, kind_name) -> None</code>

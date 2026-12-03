@@ -24,6 +24,12 @@ __all__ = [
     "AsyncViewsPage",
     "SyncBucketsPage",
     "AsyncBucketsPage",
+    "SyncMemoryBucketsPage",
+    "AsyncMemoryBucketsPage",
+    "SyncMemoryKindsPage",
+    "AsyncMemoryKindsPage",
+    "SyncMemoryEntriesPage",
+    "AsyncMemoryEntriesPage",
     "SyncCollectionsPage",
     "AsyncCollectionsPage",
 ]
@@ -69,6 +75,21 @@ class ViewsPageItem(Protocol):
 @runtime_checkable
 class BucketsPageItem(Protocol):
     bucket_id: Optional[str]
+
+
+@runtime_checkable
+class MemoryBucketsPageItem(Protocol):
+    key: Optional[str]
+
+
+@runtime_checkable
+class MemoryKindsPageItem(Protocol):
+    name: Optional[str]
+
+
+@runtime_checkable
+class MemoryEntriesPageItem(Protocol):
+    key: Optional[str]
 
 
 class SyncFunctionsPage(BaseSyncPage[_T], BasePage[_T], Generic[_T]):
@@ -613,6 +634,170 @@ class AsyncBucketsPage(BaseAsyncPage[_T], BasePage[_T], Generic[_T]):
                 return None
 
             return PageInfo(params={"endingBefore": item.bucket_id})
+
+
+class SyncMemoryBucketsPage(BaseSyncPage[_T], BasePage[_T], Generic[_T]):
+    buckets: List[_T]
+
+    @override
+    def _get_page_items(self) -> List[_T]:
+        buckets = self.buckets
+        if not buckets:
+            return []
+        return buckets
+
+    @override
+    def next_page_info(self) -> Optional[PageInfo]:
+        is_forwards = not self._options.params.get("endingBefore", False)
+
+        buckets = self.buckets
+        if not buckets:
+            return None
+
+        if is_forwards:
+            item = cast(Any, buckets[-1])
+            if not isinstance(item, MemoryBucketsPageItem) or item.key is None:
+                # TODO emit warning log
+                return None
+
+            return PageInfo(params={"startingAfter": item.key})
+        else:
+            item = cast(Any, self.buckets[0])
+            if not isinstance(item, MemoryBucketsPageItem) or item.key is None:
+                # TODO emit warning log
+                return None
+
+            return PageInfo(params={"endingBefore": item.key})
+
+
+class AsyncMemoryBucketsPage(BaseAsyncPage[_T], BasePage[_T], Generic[_T]):
+    buckets: List[_T]
+
+    @override
+    def _get_page_items(self) -> List[_T]:
+        buckets = self.buckets
+        if not buckets:
+            return []
+        return buckets
+
+    @override
+    def next_page_info(self) -> Optional[PageInfo]:
+        is_forwards = not self._options.params.get("endingBefore", False)
+
+        buckets = self.buckets
+        if not buckets:
+            return None
+
+        if is_forwards:
+            item = cast(Any, buckets[-1])
+            if not isinstance(item, MemoryBucketsPageItem) or item.key is None:
+                # TODO emit warning log
+                return None
+
+            return PageInfo(params={"startingAfter": item.key})
+        else:
+            item = cast(Any, self.buckets[0])
+            if not isinstance(item, MemoryBucketsPageItem) or item.key is None:
+                # TODO emit warning log
+                return None
+
+            return PageInfo(params={"endingBefore": item.key})
+
+
+class SyncMemoryKindsPage(BaseSyncPage[_T], BasePage[_T], Generic[_T]):
+    kinds: List[_T]
+
+    @override
+    def _get_page_items(self) -> List[_T]:
+        kinds = self.kinds
+        if not kinds:
+            return []
+        return kinds
+
+    @override
+    def next_page_info(self) -> Optional[PageInfo]:
+        kinds = self.kinds
+        if not kinds:
+            return None
+
+        item = cast(Any, kinds[-1])
+        if not isinstance(item, MemoryKindsPageItem) or item.name is None:
+            # TODO emit warning log
+            return None
+
+        return PageInfo(params={"startingAfter": item.name})
+
+
+class AsyncMemoryKindsPage(BaseAsyncPage[_T], BasePage[_T], Generic[_T]):
+    kinds: List[_T]
+
+    @override
+    def _get_page_items(self) -> List[_T]:
+        kinds = self.kinds
+        if not kinds:
+            return []
+        return kinds
+
+    @override
+    def next_page_info(self) -> Optional[PageInfo]:
+        kinds = self.kinds
+        if not kinds:
+            return None
+
+        item = cast(Any, kinds[-1])
+        if not isinstance(item, MemoryKindsPageItem) or item.name is None:
+            # TODO emit warning log
+            return None
+
+        return PageInfo(params={"startingAfter": item.name})
+
+
+class SyncMemoryEntriesPage(BaseSyncPage[_T], BasePage[_T], Generic[_T]):
+    entries: List[_T]
+
+    @override
+    def _get_page_items(self) -> List[_T]:
+        entries = self.entries
+        if not entries:
+            return []
+        return entries
+
+    @override
+    def next_page_info(self) -> Optional[PageInfo]:
+        entries = self.entries
+        if not entries:
+            return None
+
+        item = cast(Any, entries[-1])
+        if not isinstance(item, MemoryEntriesPageItem) or item.key is None:
+            # TODO emit warning log
+            return None
+
+        return PageInfo(params={"startingAfter": item.key})
+
+
+class AsyncMemoryEntriesPage(BaseAsyncPage[_T], BasePage[_T], Generic[_T]):
+    entries: List[_T]
+
+    @override
+    def _get_page_items(self) -> List[_T]:
+        entries = self.entries
+        if not entries:
+            return []
+        return entries
+
+    @override
+    def next_page_info(self) -> Optional[PageInfo]:
+        entries = self.entries
+        if not entries:
+            return None
+
+        item = cast(Any, entries[-1])
+        if not isinstance(item, MemoryEntriesPageItem) or item.key is None:
+            # TODO emit warning log
+            return None
+
+        return PageInfo(params={"startingAfter": item.key})
 
 
 class SyncCollectionsPage(BaseSyncPage[_T], BasePage[_T], Generic[_T]):

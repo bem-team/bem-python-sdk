@@ -17,4 +17,6 @@ FunctionType: TypeAlias = Literal[
     "enrich",
     "parse",
     "render",
+    "read_memory",
+    "write_memory",
 ]
