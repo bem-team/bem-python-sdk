@@ -91,9 +91,8 @@ class EntriesResource(SyncAPIResource):
         version named in the body, and the kind version's file rule decides whether the
         entry holds a file.
 
-        Send the body as JSON, with the file base64-encoded in `file.inputContent`, or
-        as multipart form data, with the file in the `file` part. An entry is
-        write-once: no request changes it after it is saved.
+        Send the body as JSON, with the file base64-encoded in `file.inputContent`. An
+        entry is write-once: no request changes it after it is saved.
 
         Args:
           attributes: Attributes of the entry. They must match the kind version's `attributesSchema`,
@@ -358,9 +357,8 @@ class AsyncEntriesResource(AsyncAPIResource):
         version named in the body, and the kind version's file rule decides whether the
         entry holds a file.
 
-        Send the body as JSON, with the file base64-encoded in `file.inputContent`, or
-        as multipart form data, with the file in the `file` part. An entry is
-        write-once: no request changes it after it is saved.
+        Send the body as JSON, with the file base64-encoded in `file.inputContent`. An
+        entry is write-once: no request changes it after it is saved.
 
         Args:
           attributes: Attributes of the entry. They must match the kind version's `attributesSchema`,
