@@ -1,5 +1,31 @@
 # Changelog
 
+## [0.37.0](https://github.com/bem-team/bem-python-sdk/compare/v0.36.0...v0.37.0) (2026-12-04)
+
+
+### ⚠ BREAKING CHANGES
+
+* **functions:** remove preCount
+
+### Features
+
+* a super extract toggle on extract functions ([6495261](https://github.com/bem-team/bem-python-sdk/commit/64952611f7ac2dc2490526ea9e5843db6a58fe89))
+* **classify:** add support for Typesafe's Jev ([568732f](https://github.com/bem-team/bem-python-sdk/commit/568732f1692c7b271d3b10f33f4b26e62e70060a))
+* **classify:** classify PDFs and images on Jev natively, without OCR ([b3776e4](https://github.com/bem-team/bem-python-sdk/commit/b3776e4a0f45878dffa4387ef6a17bfed6d6261f))
+* **eval:** collapse evaluation to the 0.2.0 grader ([da6a3e6](https://github.com/bem-team/bem-python-sdk/commit/da6a3e65f72a14db4b94d3ff45e1d125f2fc758e))
+* **functions:** remove preCount ([9435892](https://github.com/bem-team/bem-python-sdk/commit/9435892df3066521fafd256216affefbf9c73248))
+* **split:** split PDFs on Jev, with confidence and probabilities per item ([b54bae2](https://github.com/bem-team/bem-python-sdk/commit/b54bae24915184a774bf9f3877c43e6351919e95))
+
+
+### Bug Fixes
+
+* **sdk:** send the memory entry create as JSON in every SDK ([b00dccb](https://github.com/bem-team/bem-python-sdk/commit/b00dccbc3ca49e261b4443e2fe9b9bf171e656cc))
+
+
+### Documentation
+
+* add the Structured Memory guide and reference ([91de809](https://github.com/bem-team/bem-python-sdk/commit/91de80958c56f33421006232700d42926f5283d0))
+
 ## [0.36.0](https://github.com/bem-team/bem-python-sdk/compare/v0.35.0...v0.36.0) (2026-08-19)
 
 
