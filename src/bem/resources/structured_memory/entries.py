@@ -43,7 +43,8 @@ class EntriesResource(SyncAPIResource):
     such as `bem://memory/buckets/supplier-1042?kind=invoice`.
 
     Lists page by key: pass the last `key` (or `name` for kinds) of a page as
-    `startingAfter` to get the next page. `limit` is 1 to 200, default 50.
+    `startingAfter` to get the next page, or the first as `endingBefore` to get
+    the previous page. `limit` is 1 to 100, default 50.
 
     A failed request returns a body such as
     `{"error": "memory bucket \"supplier-1042\" not found", "code": "MEMORY_BUCKET_NOT_FOUND"}`.
@@ -188,6 +189,7 @@ class EntriesResource(SyncAPIResource):
         kind_name: str,
         *,
         bucket_key: str,
+        ending_before: str | Omit = omit,
         limit: int | Omit = omit,
         starting_after: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -201,7 +203,9 @@ class EntriesResource(SyncAPIResource):
         List Memory Entries
 
         Args:
-          limit: Maximum number of entries to return: 1 to 200. Default 50.
+          ending_before: Cursor: return entries whose `key` sorts before this entry key.
+
+          limit: Maximum number of entries to return: 1 to 100. Default 50.
 
           starting_after: Cursor: return entries whose `key` sorts after this entry key.
 
@@ -231,6 +235,7 @@ class EntriesResource(SyncAPIResource):
                 timeout=timeout,
                 query=maybe_transform(
                     {
+                        "ending_before": ending_before,
                         "limit": limit,
                         "starting_after": starting_after,
                     },
@@ -309,7 +314,8 @@ class AsyncEntriesResource(AsyncAPIResource):
     such as `bem://memory/buckets/supplier-1042?kind=invoice`.
 
     Lists page by key: pass the last `key` (or `name` for kinds) of a page as
-    `startingAfter` to get the next page. `limit` is 1 to 200, default 50.
+    `startingAfter` to get the next page, or the first as `endingBefore` to get
+    the previous page. `limit` is 1 to 100, default 50.
 
     A failed request returns a body such as
     `{"error": "memory bucket \"supplier-1042\" not found", "code": "MEMORY_BUCKET_NOT_FOUND"}`.
@@ -454,6 +460,7 @@ class AsyncEntriesResource(AsyncAPIResource):
         kind_name: str,
         *,
         bucket_key: str,
+        ending_before: str | Omit = omit,
         limit: int | Omit = omit,
         starting_after: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -467,7 +474,9 @@ class AsyncEntriesResource(AsyncAPIResource):
         List Memory Entries
 
         Args:
-          limit: Maximum number of entries to return: 1 to 200. Default 50.
+          ending_before: Cursor: return entries whose `key` sorts before this entry key.
+
+          limit: Maximum number of entries to return: 1 to 100. Default 50.
 
           starting_after: Cursor: return entries whose `key` sorts after this entry key.
 
@@ -497,6 +506,7 @@ class AsyncEntriesResource(AsyncAPIResource):
                 timeout=timeout,
                 query=maybe_transform(
                     {
+                        "ending_before": ending_before,
                         "limit": limit,
                         "starting_after": starting_after,
                     },

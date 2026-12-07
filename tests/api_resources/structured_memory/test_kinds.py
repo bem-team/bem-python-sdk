@@ -103,6 +103,7 @@ class TestKinds:
     @parametrize
     def test_method_list_with_all_params(self, client: Bem) -> None:
         kind = client.structured_memory.kinds.list(
+            ending_before="endingBefore",
             limit=0,
             starting_after="startingAfter",
         )
@@ -221,6 +222,7 @@ class TestAsyncKinds:
     @parametrize
     async def test_method_list_with_all_params(self, async_client: AsyncBem) -> None:
         kind = await async_client.structured_memory.kinds.list(
+            ending_before="endingBefore",
             limit=0,
             starting_after="startingAfter",
         )

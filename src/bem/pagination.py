@@ -716,16 +716,26 @@ class SyncMemoryKindsPage(BaseSyncPage[_T], BasePage[_T], Generic[_T]):
 
     @override
     def next_page_info(self) -> Optional[PageInfo]:
+        is_forwards = not self._options.params.get("endingBefore", False)
+
         kinds = self.kinds
         if not kinds:
             return None
 
-        item = cast(Any, kinds[-1])
-        if not isinstance(item, MemoryKindsPageItem) or item.name is None:
-            # TODO emit warning log
-            return None
+        if is_forwards:
+            item = cast(Any, kinds[-1])
+            if not isinstance(item, MemoryKindsPageItem) or item.name is None:
+                # TODO emit warning log
+                return None
 
-        return PageInfo(params={"startingAfter": item.name})
+            return PageInfo(params={"startingAfter": item.name})
+        else:
+            item = cast(Any, self.kinds[0])
+            if not isinstance(item, MemoryKindsPageItem) or item.name is None:
+                # TODO emit warning log
+                return None
+
+            return PageInfo(params={"endingBefore": item.name})
 
 
 class AsyncMemoryKindsPage(BaseAsyncPage[_T], BasePage[_T], Generic[_T]):
@@ -740,16 +750,26 @@ class AsyncMemoryKindsPage(BaseAsyncPage[_T], BasePage[_T], Generic[_T]):
 
     @override
     def next_page_info(self) -> Optional[PageInfo]:
+        is_forwards = not self._options.params.get("endingBefore", False)
+
         kinds = self.kinds
         if not kinds:
             return None
 
-        item = cast(Any, kinds[-1])
-        if not isinstance(item, MemoryKindsPageItem) or item.name is None:
-            # TODO emit warning log
-            return None
+        if is_forwards:
+            item = cast(Any, kinds[-1])
+            if not isinstance(item, MemoryKindsPageItem) or item.name is None:
+                # TODO emit warning log
+                return None
 
-        return PageInfo(params={"startingAfter": item.name})
+            return PageInfo(params={"startingAfter": item.name})
+        else:
+            item = cast(Any, self.kinds[0])
+            if not isinstance(item, MemoryKindsPageItem) or item.name is None:
+                # TODO emit warning log
+                return None
+
+            return PageInfo(params={"endingBefore": item.name})
 
 
 class SyncMemoryEntriesPage(BaseSyncPage[_T], BasePage[_T], Generic[_T]):
@@ -764,16 +784,26 @@ class SyncMemoryEntriesPage(BaseSyncPage[_T], BasePage[_T], Generic[_T]):
 
     @override
     def next_page_info(self) -> Optional[PageInfo]:
+        is_forwards = not self._options.params.get("endingBefore", False)
+
         entries = self.entries
         if not entries:
             return None
 
-        item = cast(Any, entries[-1])
-        if not isinstance(item, MemoryEntriesPageItem) or item.key is None:
-            # TODO emit warning log
-            return None
+        if is_forwards:
+            item = cast(Any, entries[-1])
+            if not isinstance(item, MemoryEntriesPageItem) or item.key is None:
+                # TODO emit warning log
+                return None
 
-        return PageInfo(params={"startingAfter": item.key})
+            return PageInfo(params={"startingAfter": item.key})
+        else:
+            item = cast(Any, self.entries[0])
+            if not isinstance(item, MemoryEntriesPageItem) or item.key is None:
+                # TODO emit warning log
+                return None
+
+            return PageInfo(params={"endingBefore": item.key})
 
 
 class AsyncMemoryEntriesPage(BaseAsyncPage[_T], BasePage[_T], Generic[_T]):
@@ -788,16 +818,26 @@ class AsyncMemoryEntriesPage(BaseAsyncPage[_T], BasePage[_T], Generic[_T]):
 
     @override
     def next_page_info(self) -> Optional[PageInfo]:
+        is_forwards = not self._options.params.get("endingBefore", False)
+
         entries = self.entries
         if not entries:
             return None
 
-        item = cast(Any, entries[-1])
-        if not isinstance(item, MemoryEntriesPageItem) or item.key is None:
-            # TODO emit warning log
-            return None
+        if is_forwards:
+            item = cast(Any, entries[-1])
+            if not isinstance(item, MemoryEntriesPageItem) or item.key is None:
+                # TODO emit warning log
+                return None
 
-        return PageInfo(params={"startingAfter": item.key})
+            return PageInfo(params={"startingAfter": item.key})
+        else:
+            item = cast(Any, self.entries[0])
+            if not isinstance(item, MemoryEntriesPageItem) or item.key is None:
+                # TODO emit warning log
+                return None
+
+            return PageInfo(params={"endingBefore": item.key})
 
 
 class SyncCollectionsPage(BaseSyncPage[_T], BasePage[_T], Generic[_T]):

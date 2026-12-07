@@ -14,7 +14,7 @@ class BucketListParams(TypedDict, total=False):
     """Cursor: return buckets whose `key` sorts before this bucket key."""
 
     limit: int
-    """Maximum number of buckets to return: 1 to 200. Default 50."""
+    """Maximum number of buckets to return: 1 to 100. Default 50."""
 
     starting_after: Annotated[str, PropertyInfo(alias="startingAfter")]
     """Cursor: return buckets whose `key` sorts after this bucket key."""

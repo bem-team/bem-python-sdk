@@ -187,6 +187,7 @@ class TestEntries:
         entry = client.structured_memory.entries.list(
             kind_name="kindName",
             bucket_key="bucketKey",
+            ending_before="endingBefore",
             limit=0,
             starting_after="startingAfter",
         )
@@ -474,6 +475,7 @@ class TestAsyncEntries:
         entry = await async_client.structured_memory.entries.list(
             kind_name="kindName",
             bucket_key="bucketKey",
+            ending_before="endingBefore",
             limit=0,
             starting_after="startingAfter",
         )

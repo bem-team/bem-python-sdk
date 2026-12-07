@@ -43,7 +43,8 @@ class BucketsResource(SyncAPIResource):
     such as `bem://memory/buckets/supplier-1042?kind=invoice`.
 
     Lists page by key: pass the last `key` (or `name` for kinds) of a page as
-    `startingAfter` to get the next page. `limit` is 1 to 200, default 50.
+    `startingAfter` to get the next page, or the first as `endingBefore` to get
+    the previous page. `limit` is 1 to 100, default 50.
 
     A failed request returns a body such as
     `{"error": "memory bucket \"supplier-1042\" not found", "code": "MEMORY_BUCKET_NOT_FOUND"}`.
@@ -165,7 +166,7 @@ class BucketsResource(SyncAPIResource):
         Args:
           ending_before: Cursor: return buckets whose `key` sorts before this bucket key.
 
-          limit: Maximum number of buckets to return: 1 to 200. Default 50.
+          limit: Maximum number of buckets to return: 1 to 100. Default 50.
 
           starting_after: Cursor: return buckets whose `key` sorts after this bucket key.
 
@@ -255,7 +256,8 @@ class AsyncBucketsResource(AsyncAPIResource):
     such as `bem://memory/buckets/supplier-1042?kind=invoice`.
 
     Lists page by key: pass the last `key` (or `name` for kinds) of a page as
-    `startingAfter` to get the next page. `limit` is 1 to 200, default 50.
+    `startingAfter` to get the next page, or the first as `endingBefore` to get
+    the previous page. `limit` is 1 to 100, default 50.
 
     A failed request returns a body such as
     `{"error": "memory bucket \"supplier-1042\" not found", "code": "MEMORY_BUCKET_NOT_FOUND"}`.
@@ -377,7 +379,7 @@ class AsyncBucketsResource(AsyncAPIResource):
         Args:
           ending_before: Cursor: return buckets whose `key` sorts before this bucket key.
 
-          limit: Maximum number of buckets to return: 1 to 200. Default 50.
+          limit: Maximum number of buckets to return: 1 to 100. Default 50.
 
           starting_after: Cursor: return buckets whose `key` sorts after this bucket key.
 

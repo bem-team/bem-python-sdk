@@ -52,7 +52,8 @@ class KindsResource(SyncAPIResource):
     such as `bem://memory/buckets/supplier-1042?kind=invoice`.
 
     Lists page by key: pass the last `key` (or `name` for kinds) of a page as
-    `startingAfter` to get the next page. `limit` is 1 to 200, default 50.
+    `startingAfter` to get the next page, or the first as `endingBefore` to get
+    the previous page. `limit` is 1 to 100, default 50.
 
     A failed request returns a body such as
     `{"error": "memory bucket \"supplier-1042\" not found", "code": "MEMORY_BUCKET_NOT_FOUND"}`.
@@ -81,7 +82,8 @@ class KindsResource(SyncAPIResource):
         such as `bem://memory/buckets/supplier-1042?kind=invoice`.
 
         Lists page by key: pass the last `key` (or `name` for kinds) of a page as
-        `startingAfter` to get the next page. `limit` is 1 to 200, default 50.
+        `startingAfter` to get the next page, or the first as `endingBefore` to get
+        the previous page. `limit` is 1 to 100, default 50.
 
         A failed request returns a body such as
         `{"error": "memory bucket \"supplier-1042\" not found", "code": "MEMORY_BUCKET_NOT_FOUND"}`.
@@ -167,6 +169,7 @@ class KindsResource(SyncAPIResource):
     def list(
         self,
         *,
+        ending_before: str | Omit = omit,
         limit: int | Omit = omit,
         starting_after: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -176,12 +179,13 @@ class KindsResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SyncMemoryKindsPage[MemoryKind]:
-        """List Memory Kinds
+        """
+        List Memory Kinds
 
         Args:
-          limit: Maximum number of kinds to return: 1 to 200.
+          ending_before: Cursor: return kinds whose `name` sorts before this kind name.
 
-        Default 50.
+          limit: Maximum number of kinds to return: 1 to 100. Default 50.
 
           starting_after: Cursor: return kinds whose `name` sorts after this kind name.
 
@@ -203,6 +207,7 @@ class KindsResource(SyncAPIResource):
                 timeout=timeout,
                 query=maybe_transform(
                     {
+                        "ending_before": ending_before,
                         "limit": limit,
                         "starting_after": starting_after,
                     },
@@ -234,7 +239,8 @@ class AsyncKindsResource(AsyncAPIResource):
     such as `bem://memory/buckets/supplier-1042?kind=invoice`.
 
     Lists page by key: pass the last `key` (or `name` for kinds) of a page as
-    `startingAfter` to get the next page. `limit` is 1 to 200, default 50.
+    `startingAfter` to get the next page, or the first as `endingBefore` to get
+    the previous page. `limit` is 1 to 100, default 50.
 
     A failed request returns a body such as
     `{"error": "memory bucket \"supplier-1042\" not found", "code": "MEMORY_BUCKET_NOT_FOUND"}`.
@@ -263,7 +269,8 @@ class AsyncKindsResource(AsyncAPIResource):
         such as `bem://memory/buckets/supplier-1042?kind=invoice`.
 
         Lists page by key: pass the last `key` (or `name` for kinds) of a page as
-        `startingAfter` to get the next page. `limit` is 1 to 200, default 50.
+        `startingAfter` to get the next page, or the first as `endingBefore` to get
+        the previous page. `limit` is 1 to 100, default 50.
 
         A failed request returns a body such as
         `{"error": "memory bucket \"supplier-1042\" not found", "code": "MEMORY_BUCKET_NOT_FOUND"}`.
@@ -349,6 +356,7 @@ class AsyncKindsResource(AsyncAPIResource):
     def list(
         self,
         *,
+        ending_before: str | Omit = omit,
         limit: int | Omit = omit,
         starting_after: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -358,12 +366,13 @@ class AsyncKindsResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> AsyncPaginator[MemoryKind, AsyncMemoryKindsPage[MemoryKind]]:
-        """List Memory Kinds
+        """
+        List Memory Kinds
 
         Args:
-          limit: Maximum number of kinds to return: 1 to 200.
+          ending_before: Cursor: return kinds whose `name` sorts before this kind name.
 
-        Default 50.
+          limit: Maximum number of kinds to return: 1 to 100. Default 50.
 
           starting_after: Cursor: return kinds whose `name` sorts after this kind name.
 
@@ -385,6 +394,7 @@ class AsyncKindsResource(AsyncAPIResource):
                 timeout=timeout,
                 query=maybe_transform(
                     {
+                        "ending_before": ending_before,
                         "limit": limit,
                         "starting_after": starting_after,
                     },
@@ -428,7 +438,8 @@ class KindsResourceWithRawResponse:
         such as `bem://memory/buckets/supplier-1042?kind=invoice`.
 
         Lists page by key: pass the last `key` (or `name` for kinds) of a page as
-        `startingAfter` to get the next page. `limit` is 1 to 200, default 50.
+        `startingAfter` to get the next page, or the first as `endingBefore` to get
+        the previous page. `limit` is 1 to 100, default 50.
 
         A failed request returns a body such as
         `{"error": "memory bucket \"supplier-1042\" not found", "code": "MEMORY_BUCKET_NOT_FOUND"}`.
@@ -470,7 +481,8 @@ class AsyncKindsResourceWithRawResponse:
         such as `bem://memory/buckets/supplier-1042?kind=invoice`.
 
         Lists page by key: pass the last `key` (or `name` for kinds) of a page as
-        `startingAfter` to get the next page. `limit` is 1 to 200, default 50.
+        `startingAfter` to get the next page, or the first as `endingBefore` to get
+        the previous page. `limit` is 1 to 100, default 50.
 
         A failed request returns a body such as
         `{"error": "memory bucket \"supplier-1042\" not found", "code": "MEMORY_BUCKET_NOT_FOUND"}`.
@@ -512,7 +524,8 @@ class KindsResourceWithStreamingResponse:
         such as `bem://memory/buckets/supplier-1042?kind=invoice`.
 
         Lists page by key: pass the last `key` (or `name` for kinds) of a page as
-        `startingAfter` to get the next page. `limit` is 1 to 200, default 50.
+        `startingAfter` to get the next page, or the first as `endingBefore` to get
+        the previous page. `limit` is 1 to 100, default 50.
 
         A failed request returns a body such as
         `{"error": "memory bucket \"supplier-1042\" not found", "code": "MEMORY_BUCKET_NOT_FOUND"}`.
@@ -554,7 +567,8 @@ class AsyncKindsResourceWithStreamingResponse:
         such as `bem://memory/buckets/supplier-1042?kind=invoice`.
 
         Lists page by key: pass the last `key` (or `name` for kinds) of a page as
-        `startingAfter` to get the next page. `limit` is 1 to 200, default 50.
+        `startingAfter` to get the next page, or the first as `endingBefore` to get
+        the previous page. `limit` is 1 to 100, default 50.
 
         A failed request returns a body such as
         `{"error": "memory bucket \"supplier-1042\" not found", "code": "MEMORY_BUCKET_NOT_FOUND"}`.

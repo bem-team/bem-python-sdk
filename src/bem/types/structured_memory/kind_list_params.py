@@ -10,8 +10,11 @@ __all__ = ["KindListParams"]
 
 
 class KindListParams(TypedDict, total=False):
+    ending_before: Annotated[str, PropertyInfo(alias="endingBefore")]
+    """Cursor: return kinds whose `name` sorts before this kind name."""
+
     limit: int
-    """Maximum number of kinds to return: 1 to 200. Default 50."""
+    """Maximum number of kinds to return: 1 to 100. Default 50."""
 
     starting_after: Annotated[str, PropertyInfo(alias="startingAfter")]
     """Cursor: return kinds whose `name` sorts after this kind name."""
