@@ -105,6 +105,8 @@ class WebhookSecretResource(SyncAPIResource):
         After rotation all newly delivered webhooks will be signed with the new secret.
         Update your verification logic before calling this endpoint if you need
         zero-downtime rotation.
+
+        Requires an API key with the `admin` role; other roles get `403 Forbidden`.
         """
         return self._post(
             "/v3/webhook-secret",
@@ -138,6 +140,8 @@ class WebhookSecretResource(SyncAPIResource):
         3. Compute HMAC-SHA256 of that string using the secret.
         4. Compare the hex digest against `v1`.
         5. Reject requests where the timestamp is more than a few minutes old.
+
+        Requires an API key with the `admin` role; other roles get `403 Forbidden`.
         """
         return self._get(
             "/v3/webhook-secret",
@@ -162,6 +166,8 @@ class WebhookSecretResource(SyncAPIResource):
 
         Deletes the active signing secret. Webhook deliveries will continue but will no
         longer include a `bem-signature` header until a new secret is generated.
+
+        Requires an API key with the `admin` role; other roles get `403 Forbidden`.
         """
         extra_headers = {"Accept": "*/*", **(extra_headers or {})}
         return self._delete(
@@ -259,6 +265,8 @@ class AsyncWebhookSecretResource(AsyncAPIResource):
         After rotation all newly delivered webhooks will be signed with the new secret.
         Update your verification logic before calling this endpoint if you need
         zero-downtime rotation.
+
+        Requires an API key with the `admin` role; other roles get `403 Forbidden`.
         """
         return await self._post(
             "/v3/webhook-secret",
@@ -292,6 +300,8 @@ class AsyncWebhookSecretResource(AsyncAPIResource):
         3. Compute HMAC-SHA256 of that string using the secret.
         4. Compare the hex digest against `v1`.
         5. Reject requests where the timestamp is more than a few minutes old.
+
+        Requires an API key with the `admin` role; other roles get `403 Forbidden`.
         """
         return await self._get(
             "/v3/webhook-secret",
@@ -316,6 +326,8 @@ class AsyncWebhookSecretResource(AsyncAPIResource):
 
         Deletes the active signing secret. Webhook deliveries will continue but will no
         longer include a `bem-signature` header until a new secret is generated.
+
+        Requires an API key with the `admin` role; other roles get `403 Forbidden`.
         """
         extra_headers = {"Accept": "*/*", **(extra_headers or {})}
         return await self._delete(
