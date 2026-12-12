@@ -168,8 +168,8 @@ jobs:
     # When out-of-band custom code lands on staging main, tell the config repo to
     # re-seal now instead of waiting for its scheduled sync. The loop guards skip
     # stlc's own pushes, so the bot's commits can't trigger a re-seal loop.
-    # A back-sync push, made by bem-sdk-release[bot], sends no dispatch: the config
-    # repo's scheduled sync seals what that push brings.
+    # The condition skips pushes by bem-sdk-release[bot], the identity that runs the
+    # back-sync. The config repo's scheduled sync seals what a back-sync brings.
     runs-on: ${{ vars.STLC_RUNNER || 'ubuntu-latest' }}
     if: >-
       github.repository == 'bem-team/bem-python-sdk-staging' &&

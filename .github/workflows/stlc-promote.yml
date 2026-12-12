@@ -16,9 +16,8 @@ jobs:
     runs-on: ${{ vars.STLC_RUNNER || 'ubuntu-latest' }}
     if: github.repository == 'bem-team/bem-python-sdk-staging'
     # sdk-release holds the bem-sdk-release app key as SDK_APP_CLIENT_ID and
-    # SDK_APP_PRIVATE_KEY, and admits runs on main only. The back-sync job in
-    # stlc-sync.yml reads the same environment, so a required reviewer on it gates
-    # every back-sync run as well as each promote.
+    # SDK_APP_PRIVATE_KEY, and admits runs on main only. A required reviewer on
+    # this environment gates each promote and every back-sync run (stlc-sync.yml).
     environment: sdk-release
     env:
       PRODUCTION_REPO: bem-team/bem-python-sdk
@@ -37,7 +36,7 @@ jobs:
           permission-workflows: write
 
       - name: Check out staging
-        uses: actions/checkout@v6
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           fetch-depth: 0
           persist-credentials: false
