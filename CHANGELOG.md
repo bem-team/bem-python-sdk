@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.38.0](https://github.com/bem-team/bem-python-sdk/compare/v0.37.0...v0.38.0) (2026-12-12)
+
+
+### Features
+
+* **memory:** limit the entry files of one call to 100 MB ([d4f0138](https://github.com/bem-team/bem-python-sdk/commit/d4f013831289387c3611f42916d83311cb684978))
+* multiple API key management and permission enforcement ([62190a6](https://github.com/bem-team/bem-python-sdk/commit/62190a65b56bc9456c98582aa2524fa446e22c3c))
+
 ## [0.37.0](https://github.com/bem-team/bem-python-sdk/compare/v0.36.0...v0.37.0) (2026-12-04)
 
 
